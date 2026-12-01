@@ -35,6 +35,7 @@
 ### 🐛 Fixes
 - **🔄 Player: with auto-rotate off, videos open upright and a rotate button turns them (#82)**
 - **📺 Player channel list: a programme that ends is replaced by the next one**
+- **📺 Live TV: the now and next card moves on when a programme ends (ahXN00/OwnTV#400)**
 - **🎬 Stalker films play on portals that need the film's file first, and say so when a film cannot open (ahXN00/OwnTV#390)**
 - **🎞️ Stalker films and episodes play on portals that list their files by storage address (ahXN00/OwnTV#397)** (community PR ahXN00/OwnTV_Core#98 by @imom39a)
 - **🎯 Stalker films no longer play another title on some portals, and open faster there**
