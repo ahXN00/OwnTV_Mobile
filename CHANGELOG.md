@@ -10,7 +10,6 @@
 ## v1.1.3 — unreleased
 
 ### ✨ New features
-- **👆 Player swipes: left/right to change channel in Live TV, swipe down for the channel list, brightness and volume swipes can be turned off**
 - **⏭️ Skip intro, recap, end credits and preview, from TheIntroDB**
 - **🎬 Next-episode countdown starts with the end credits**
 - **🔑 Settings › Content & metadata › TheIntroDB, with an optional API key**
@@ -30,6 +29,7 @@
 - **📂 Subtitles: "Find in folder", with automatic loading of the matching file**
 - **⏳ "Performing database migration" screen on the first start after an update**
 - **🖥️ Player zoom: Force 20:9 (ahXN00/OwnTV#378)**
+- **👆 Player swipes: left/right to change channel in Live TV, swipe down for the channel list, brightness and volume swipes can be turned off** (community PR #83 by @Zokii0)
 
 - **🔐 DRM: the newer Kodi `drm` and `drm_legacy` playlist lines (ahXN00/OwnTV#393)**
 
