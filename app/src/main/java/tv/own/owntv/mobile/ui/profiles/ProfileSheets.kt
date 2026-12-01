@@ -125,6 +125,9 @@ fun ProfilePinSheet(
  *
  * [allowDownloads] non-null shows the Allow downloads switch with that value; Save hands the choice
  * to [onAllowDownloads]. A new profile has no switch: it may download until someone edits it.
+ *
+ * [saveHistory] works the same way for the Save watch history switch, handing the choice to
+ * [onSaveHistory]. A new profile keeps a history until someone edits it.
  */
 @Composable
 fun ProfileEditorSheet(
@@ -142,9 +145,12 @@ fun ProfileEditorSheet(
     onClearPicture: (() -> Unit)? = null,
     allowDownloads: Boolean? = null,
     onAllowDownloads: (Boolean) -> Unit = {},
+    saveHistory: Boolean? = null,
+    onSaveHistory: (Boolean) -> Unit = {},
 ) {
     var name by remember { mutableStateOf(initial?.name.orEmpty()) }
     var downloads by remember(allowDownloads) { mutableStateOf(allowDownloads ?: true) }
+    var history by remember(saveHistory) { mutableStateOf(saveHistory ?: true) }
     var avatarId by remember { mutableIntStateOf(initial?.avatarId ?: -1) }
     var isKids by remember { mutableStateOf(initial?.isKids == true) }
     var pin by remember { mutableStateOf("") }
@@ -241,6 +247,14 @@ fun ProfileEditorSheet(
                     onToggle = { downloads = it },
                 )
             }
+            if (saveHistory != null) {
+                SwitchRow(
+                    label = stringResource(R.string.profiles_save_history),
+                    description = stringResource(R.string.profiles_save_history_description),
+                    checked = history,
+                    onToggle = { history = it },
+                )
+            }
             if (initial?.pinHash != null) {
                 SwitchRow(
                     label = stringResource(R.string.profiles_remove_pin),
@@ -271,6 +285,7 @@ fun ProfileEditorSheet(
             onConfirm = {
                 autofill?.cancel()
                 if (allowDownloads != null && downloads != allowDownloads) onAllowDownloads(downloads)
+                if (saveHistory != null && history != saveHistory) onSaveHistory(history)
                 onConfirm(name.trim(), avatarId, isKids, if (removePin) "" else pin.takeIf { it.isNotBlank() }, pendingPicture)
                 onDismiss()
             },

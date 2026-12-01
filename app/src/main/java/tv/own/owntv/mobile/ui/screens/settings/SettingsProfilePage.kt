@@ -85,6 +85,7 @@ internal fun profileSections(
     }
     editing?.let { profile ->
         val allowDownloads by remember(profile.id) { vm.downloadsAllowed(profile.id) }.collectAsStateWithLifecycle(null)
+        val saveHistory by remember(profile.id) { vm.historyEnabled(profile.id) }.collectAsStateWithLifecycle(null)
         ProfileEditorSheet(
             initial = profile,
             takenNames = list.filter { it.id != profile.id }.map { it.name.lowercase() }.toSet(),
@@ -96,6 +97,8 @@ internal fun profileSections(
             extraAction = if (list.size > 1) ({ deleting = profile }) else null,
             allowDownloads = allowDownloads,
             onAllowDownloads = { vm.setDownloadsAllowed(profile.id, it) },
+            saveHistory = saveHistory,
+            onSaveHistory = { vm.setHistoryEnabled(profile.id, it) },
         )
     }
     deleting?.let { profile ->

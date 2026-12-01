@@ -29,6 +29,7 @@
 - **📂 Subtitles: "Find in folder", with automatic loading of the matching file**
 - **⏳ "Performing database migration" screen on the first start after an update**
 - **🖥️ Player zoom: Force 20:9 (ahXN00/OwnTV#378)**
+- **🕐 "Save watch history" per profile: off keeps History and Continue watching empty of what it watches (ahXN00/OwnTV#401)** (community PR #84 by @Zokii0)
 
 - **🔐 DRM: the newer Kodi `drm` and `drm_legacy` playlist lines (ahXN00/OwnTV#393)**
 

@@ -38,6 +38,13 @@ class ProfilesViewModel(
         viewModelScope.launch { settings.setDownloadsAllowed(profileId, allowed) }
     }
 
+    /** Whether [profileId] keeps a watch history (the Save watch history switch). */
+    fun historyEnabled(profileId: Long): kotlinx.coroutines.flow.Flow<Boolean> = settings.historyEnabled(profileId)
+
+    fun setHistoryEnabled(profileId: Long, enabled: Boolean) {
+        viewModelScope.launch { manager.setHistoryEnabled(profileId, enabled) }
+    }
+
     /**
      * Null until Room has answered, never an empty list standing in for "not loaded yet". The gate
      * decides whether to show itself from this, and an empty answer arriving early would let the app
