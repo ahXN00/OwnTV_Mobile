@@ -42,7 +42,7 @@ class ProfilesViewModel(
     fun historyEnabled(profileId: Long): kotlinx.coroutines.flow.Flow<Boolean> = settings.historyEnabled(profileId)
 
     fun setHistoryEnabled(profileId: Long, enabled: Boolean) {
-        viewModelScope.launch { settings.setHistoryEnabled(profileId, enabled) }
+        viewModelScope.launch { manager.setHistoryEnabled(profileId, enabled) }
     }
 
     /**

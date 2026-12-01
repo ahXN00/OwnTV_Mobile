@@ -584,16 +584,13 @@ class VodTuner(
     private suspend fun recordHistory(profileId: Long, mediaType: MediaType, itemId: Long) {
         // Settings › Profiles › the profile › Save watch history. Off: nothing new reaches History;
         // resume points are saved apart and are not affected.
-        if (!historyOn(profileId)) return
+        if (!settings.savesHistory(profileId)) return
         runCatching {
             withContext(Dispatchers.IO) {
                 historyDao.record(WatchHistoryEntity(profileId = profileId, mediaType = mediaType, itemId = itemId))
             }
         }
     }
-
-    private suspend fun historyOn(profileId: Long): Boolean =
-        runCatching { settings.historyEnabled(profileId).first() }.getOrDefault(true)
 
     private fun clearPlaying() {
         _playing.value = null
