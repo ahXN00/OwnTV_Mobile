@@ -512,6 +512,9 @@ internal fun watchingSections(vm: SettingsViewModel): List<SettingSection> {
     // ASK: what core stores when nothing has been chosen.
     val resume = s.resumeMode.pref(SettingsRepository.ResumeMode.ASK)
     val gesture = s.gestureSensitivityPct.pref(100)
+    val sideways = s.swipeSidewaysLive.pref(SettingsRepository.SwipeSidewaysLive.SEEK)
+    val swipeDown = s.swipeDownAction.pref(SettingsRepository.SwipeDownAction.MINI_PLAYER)
+    val swipeLevels = s.swipeLevels.pref(true)
     val multiview = s.multiviewEnabled.pref(false)
     val tiles = s.multiviewTiles.pref(DEFAULT_MULTIVIEW_TILES)
     // A value stored before "off" was withdrawn reads as docked, so the row never names a choice the sheet lacks.
@@ -569,6 +572,28 @@ internal fun watchingSections(vm: SettingsViewModel): List<SettingSection> {
                         gesture > 50, gesture < 200,
                     ),
                 ),
+                choiceItem(
+                    "vp_swipe_sideways_live", MobileIcons.SkipNext, g, stringResource(R.string.settings_swipe_sideways_live),
+                    stringResource(R.string.settings_swipe_sideways_live_description), null,
+                    listOf(
+                        SettingsChoice(SettingsRepository.SwipeSidewaysLive.SEEK, stringResource(R.string.settings_swipe_sideways_seek)),
+                        SettingsChoice(SettingsRepository.SwipeSidewaysLive.CHANNEL, stringResource(R.string.settings_swipe_sideways_channel)),
+                    ),
+                    sideways, SettingsRepository.SwipeSidewaysLive.SEEK, { m -> vm.edit { setSwipeSidewaysLive(m) } },
+                ),
+                choiceItem(
+                    "vp_swipe_down", MobileIcons.LiveTv, g, stringResource(R.string.settings_swipe_down),
+                    stringResource(R.string.settings_swipe_down_description), null,
+                    listOf(
+                        SettingsChoice(SettingsRepository.SwipeDownAction.MINI_PLAYER, stringResource(R.string.settings_swipe_down_mini_player)),
+                        SettingsChoice(SettingsRepository.SwipeDownAction.CHANNELS, stringResource(R.string.settings_swipe_down_channels)),
+                    ),
+                    swipeDown, SettingsRepository.SwipeDownAction.MINI_PLAYER, { a -> vm.edit { setSwipeDownAction(a) } },
+                ),
+                switchItem(
+                    "vp_swipe_levels", MobileIcons.BrightnessMedium, stringResource(R.string.settings_swipe_levels),
+                    stringResource(R.string.settings_swipe_levels_description), swipeLevels,
+                ) { vm.edit { setSwipeLevels(it) } },
             ),
         ),
         SettingSection(

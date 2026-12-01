@@ -30,6 +30,7 @@
 - **⏳ "Performing database migration" screen on the first start after an update**
 - **🖥️ Player zoom: Force 20:9 (ahXN00/OwnTV#378)**
 - **🕐 "Save watch history" per profile: off keeps History and Continue watching empty of what it watches (ahXN00/OwnTV#401)** (community PR #84 by @Zokii0)
+- **👆 Player swipes: left/right to change channel in Live TV, swipe down for the channel list, brightness and volume swipes can be turned off** (community PR #83 by @Zokii0)
 
 - **🔐 DRM: the newer Kodi `drm` and `drm_legacy` playlist lines (ahXN00/OwnTV#393)**
 
