@@ -625,12 +625,13 @@ with Local sync open on both; the other device asks "Allow auto-sync?".
 **Where:** More → **Profiles**
 Each has its own favourites, history, resume points and layout. Add a **PIN**, or make it a **kids
 profile** to hide adult content everywhere. Pick one of ten drawn avatars — or **a photo of your
-own**, already while creating the profile. Editing a profile also has **Allow downloads**: off removes
-every Download button for it. Downloading a whole show or season first asks "Download N episodes?".
-**Save watch history** (also in the editor, on by default): off stops adding what that profile
-watches to History and hides **Continue watching** on Home; resume points are still saved, so a film
-or episode you open again still offers **Resume**, and what is already in History stays until you
-clear it.
+own**, already while creating the profile. Downloading a whole show or season first asks "Download N episodes?".
+
+**For the profile in use**, in Settings → Watching & recording → Profile: **Allow downloads** — off
+removes every Download button. **Save watch history** — one switch each for **Live TV**, **Movies** and
+**Series**, all on by default; a section switched off stops adding what is watched there to History and
+hides its titles from **Continue watching** on Home. Resume points are still saved, so a film or
+episode you open again still offers **Resume**, and what is already in History stays until you clear it.
 
 **Settings lock:** Settings → App → **Settings lock** — a PIN of its own, per profile, that Settings,
 Backup & Restore and Local sync ask for. It is neither the profile PIN nor the category lock PIN —
