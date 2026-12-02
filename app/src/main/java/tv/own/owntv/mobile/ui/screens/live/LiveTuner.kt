@@ -1015,6 +1015,7 @@ class LiveTuner(
                     // gets a fresh create_link on Retry.
                     contentKey = catchupPinKey(channel),
                     reconnectProvider = archiveUrls.reconnectFor(channel, programme),
+                    programmeLengthMs = (programme.stopMs - programme.startMs).takeIf { it > 0 },
                 )
                 publishToSystem()
             }
