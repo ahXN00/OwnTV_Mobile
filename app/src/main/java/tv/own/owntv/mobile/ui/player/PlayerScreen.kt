@@ -118,15 +118,18 @@ private const val NOTCHES = 20
  * The picture, full screen, with everything on top of it.
  *
  * It is a route rather than its own activity, so the stream it shows is the one [LiveTuner] already
- * has running — going full screen and coming back out is a change of view, never a restart. Back and
- * the swipe down both leave it playing, which is what puts it into the mini player.
+ * has running — going full screen and coming back out is a change of view, never a restart. The swipe
+ * down leaves it playing, which is what puts it into the mini player; Back stops it.
  *
  * The screen asks for landscape when it opens and then lets go of the orientation again, so a video
  * lands the right way up without a user who prefers portrait being trapped in landscape.
  */
 @Composable
 fun PlayerScreen(
-    onExit: () -> Unit,
+    /** Leave the picture and keep it playing, in the mini player. */
+    onMinimize: () -> Unit,
+    /** Leave after the stream was stopped: no mini player. */
+    onClose: () -> Unit,
     modifier: Modifier = Modifier,
     tuner: LiveTuner = koinInject(),
     vodTuner: VodTuner = koinInject(),
@@ -139,6 +142,17 @@ fun PlayerScreen(
     downloadWatchGuard: tv.own.owntv.core.download.DownloadWatchGuard = koinInject(),
 ) {
     val player = tuner.player
+    // Back means "I am finished watching", and it ends the stream. Leaving the player *playing* is
+    // what the mini-player button and the swipe down are for — both of them say so, and Back does not.
+    // A stream that outlived a Back press was the app quietly holding one of the provider's allowed
+    // connections open with nothing on screen to say so.
+    val stopAndExit = {
+        // A film first: stopping the channel also stops the player they share, and the film's position
+        // has to be read before that.
+        if (vodTuner.playing.value != null) vodTuner.stop()
+        tuner.stop()
+        onClose()
+    }
     val downloadWatchPrompt by downloadWatchGuard.prompt.collectAsStateWithLifecycle()
 
     // Live now has two engines. `liveOnExo` says which one holds the picture, so the stage knows
@@ -368,9 +382,7 @@ fun PlayerScreen(
                     onClick = {
                         downloadWatchGuard.answer(watch = false, remember = rememberAnswer)
                         // Stopped, not left playing in the mini player: the download needs the stream.
-                        tuner.stop()
-                        vodTuner.stop()
-                        onExit()
+                        stopAndExit()
                     },
                     text = stringResource(R.string.content_download_watch_keep),
                     modifier = Modifier.weight(1f),
@@ -627,15 +639,6 @@ fun PlayerScreen(
         }
     }
 
-    // Back means "I am finished watching", and it ends the stream. Leaving the player *playing* is
-    // what the mini-player button and the swipe down are for — both of them say so, and Back does not.
-    // A stream that outlived a Back press was the app quietly holding one of the provider's allowed
-    // connections open with nothing on screen to say so.
-    val stopAndExit = {
-        tuner.stop()
-        vodTuner.stop()
-        onExit()
-    }
     BackHandler(onBack = stopAndExit)
     // Registered after the one above, so it wins while the screen is locked.
     BackHandler(enabled = locked) { showUnlock() }
@@ -732,7 +735,7 @@ fun PlayerScreen(
                     if (isLive && swipeDownAction == SettingsRepository.SwipeDownAction.CHANNELS) {
                         sheet = PlayerSheet.CHANNELS
                     } else {
-                        onExit()
+                        onMinimize()
                     }
                 },
                 onSwipeUp = { if (isLive) sheet = PlayerSheet.CHANNELS },
@@ -875,7 +878,7 @@ fun PlayerScreen(
             // Shrink the picture without stopping it: the stream carries on in the mini player, docked
             // or floating as the user set it. This is the app's own small window and stays inside the
             // app — the system one that floats over *other* apps is what pressing Home gives.
-            onMini = onExit,
+            onMini = onMinimize,
             // A stream with no video track has nothing to go back to, so for that one the button
             // only ever reports the state it is already in. Every other stream is showing its
             // picture here, because full screen is never sound-only — so the button is only ever
@@ -887,7 +890,7 @@ fun PlayerScreen(
             onAudioOnly = {
                 if (!audioOnlyMedia) {
                     tuner.setAudioOnly(true)
-                    onExit()
+                    onMinimize()
                 }
             },
             favorite = favoriteId != null && favoriteId in favoriteIds,
