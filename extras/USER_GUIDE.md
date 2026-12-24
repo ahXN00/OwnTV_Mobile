@@ -323,6 +323,9 @@ channel's choice.
 **ExoPlayer, then mpv** (default) · **mpv, then ExoPlayer** · **ExoPlayer only** · **mpv only**, with
 a **per playlist** override below it.
 
+**RTSP, RTMP, UDP and RTP addresses always play on mpv**, whatever is chosen here: ExoPlayer cannot open
+them.
+
 > **A channel that won't play is worked through every combination** — each engine on each stream
 > format, up to four, each tried once. Then it stops and tells you.
 > **Give up on a channel after** (Settings → Live TV) bounds how long that may take, and
