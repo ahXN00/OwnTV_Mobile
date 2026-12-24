@@ -449,8 +449,11 @@ const val PLAYER_ROUTE = "player"
 
 /**
  * Open the full screen player. The one way in: asked for twice, there is still one player page.
+ * Asking for it asks for the picture, so a sound-only start nobody has acted on yet is dropped; the
+ * channel being opened decides again for itself.
  */
 fun NavHostController.openPlayer(tuner: LiveTuner) {
+    tuner.startsSoundOnly.value = false
     navigate(PLAYER_ROUTE) { launchSingleTop = true }
 }
 

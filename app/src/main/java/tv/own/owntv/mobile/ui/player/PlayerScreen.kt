@@ -320,7 +320,19 @@ fun PlayerScreen(
     // quick-panel controls afterwards used to land here on a black rectangle with sound; expanding a
     // sound-only mini player did the same. Sound only lives in the docked bar, which is where its
     // own button sends it.
-    LaunchedEffect(activeEngine) { activeEngine.exitAudioOnly() }
+    //
+    // A channel set to open sound only leaves for that bar by itself. In Picture-in-Picture there is no
+    // bar to leave for, so it keeps its picture.
+    val startsSoundOnly by tuner.startsSoundOnly.collectAsStateWithLifecycle()
+    var leftForSoundOnly by remember { mutableStateOf(false) }
+    LaunchedEffect(activeEngine, startsSoundOnly) {
+        if (startsSoundOnly) {
+            leftForSoundOnly = !inPip
+            tuner.startsSoundOnly.value = false
+            if (!inPip) onMinimize()
+        }
+        if (!leftForSoundOnly) activeEngine.exitAudioOnly()
+    }
     // How far a value moves per centimetre of finger. 100 is the untouched behaviour.
     val gestureSensitivity by settings.gestureSensitivityPct.collectAsStateWithLifecycle(100)
     // Settings › Watching: what the swipes do. The defaults are the gestures the player always had.

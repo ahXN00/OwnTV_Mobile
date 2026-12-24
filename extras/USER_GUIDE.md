@@ -674,7 +674,8 @@ window, over other apps, with skip and play/pause buttons. Turn it off in
 **Where:** the headphones button in the player, or the floating window's menu
 Keeps the sound, drops the picture — the phone's biggest battery and data saving. It can switch
 itself on **when the screen goes off** or **on mobile data**, and it remembers your choice per
-channel. A **sleep timer** lives in the same menu — and on the full-screen player bar.
+channel. A channel that starts this way plays in the docked bar instead of full screen; open it from
+there to see the picture. A **sleep timer** lives in the same menu — and on the full-screen player bar.
 
 ---
 
