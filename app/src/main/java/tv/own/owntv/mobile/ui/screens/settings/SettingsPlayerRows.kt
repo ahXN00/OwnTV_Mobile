@@ -200,7 +200,7 @@ internal fun pictureSections(vm: SettingsViewModel): List<SettingSection> {
             listOfNotNull(
                 quickSwitch(vm, "vp_hw", MobileIcons.AutoAwesome, R.string.settings_hardware_decoding, R.string.settings_line_hw_mobile),
                 quickSwitch(vm, "vp_sw_above_1080p", MobileIcons.AutoAwesome, R.string.settings_software_decode_above_1080p, R.string.settings_line_sw_decode_mobile),
-                quickSwitch(vm, "vp_hdr", MobileIcons.WbSunny, R.string.settings_quick_prefer_sdr, R.string.settings_line_prefer_sdr),
+                quickSwitch(vm, "vp_hdr", MobileIcons.WbSunny, R.string.settings_quick_prefer_sdr, R.string.settings_line_prefer_sdr_mobile),
                 choiceItem(
                     "vp_max_quality", MobileIcons.OpenInFull, g, stringResource(R.string.settings_max_video_quality),
                     stringResource(R.string.settings_line_max_quality), stringResource(R.string.settings_max_video_quality_description),
