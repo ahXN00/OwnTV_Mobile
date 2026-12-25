@@ -362,7 +362,8 @@ fun PlayerScreen(
 
     // Back on a channel whose saved copy was kept: continue from there, or stay live.
     val timeshiftResumeAt by tuner.timeshiftResumeAt.collectAsStateWithLifecycle()
-    if (timeshiftResumeAt != null) {
+    // Not in the floating window, which it would cover: the offer waits until the app is large again.
+    if (timeshiftResumeAt != null && !inPip) {
         // Resume clears the offer itself, so the sheet's dismiss after it is a no-op.
         StageConfirmSheet(
             title = stringResource(R.string.player_timeshift_resume_title),
@@ -376,7 +377,8 @@ fun PlayerScreen(
 
     // A one-stream playlist a download was using: core has paused the download and asks what next.
     // Dismissing is watching — the picture is already on and the download stays paused.
-    downloadWatchPrompt?.let { p ->
+    // Like the offer above, it waits while the player is the floating window.
+    downloadWatchPrompt?.takeIf { !inPip }?.let { p ->
         var rememberAnswer by remember(p) { mutableStateOf(false) }
         MobileBottomSheet(
             onDismissRequest = { downloadWatchGuard.answer(watch = true, remember = rememberAnswer) },
