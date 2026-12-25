@@ -93,7 +93,6 @@ import tv.own.owntv.player.ErrorInfo
 import tv.own.owntv.player.PlaybackErrorLog
 import tv.own.owntv.player.PlaybackFailure
 import tv.own.owntv.player.ZoomMode
-import tv.own.owntv.player.describe
 import tv.own.owntv.player.displayText
 import tv.own.owntv.player.titleRes
 
@@ -1296,7 +1295,7 @@ private fun ErrorPanel(failure: PlaybackFailure, info: ErrorInfo?, onRetry: () -
         PlayerToast {
             Text(
                 // Core owns the wording, so the phone and the television explain a failure alike.
-                text = failure.describe { id, args -> res.getString(id, *args.toTypedArray()) },
+                text = failure.describeOnPhone(res),
                 style = MaterialTheme.typography.bodyLarge,
                 color = Color.White,
                 textAlign = TextAlign.Center,
