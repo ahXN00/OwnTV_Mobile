@@ -295,6 +295,7 @@ private fun Tile(
 @Composable
 private fun TileSurface(engine: LivePreviewEngine, modifier: Modifier = Modifier) {
     val surfaceGeneration by engine.surfaceGeneration.collectAsStateWithLifecycle()
+    tv.own.owntv.mobile.ui.player.LayoutUntilSurface(surfaceGeneration) { engine.hasAttachedSurface }
     Box(modifier.background(Color.Black)) {
         key(surfaceGeneration) {
             AndroidView(
