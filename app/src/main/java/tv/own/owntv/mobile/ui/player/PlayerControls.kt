@@ -384,7 +384,7 @@ private fun TransportRow(
     onChannelPrevious: (() -> Unit)? = null,
     onChannelNext: (() -> Unit)? = null,
 ) {
-    val playing by player.isPlaying.collectAsStateWithLifecycle()
+    val playRequested = rememberPlayRequested(player)
     val step by player.seekStepMs.collectAsStateWithLifecycle()
     // Whether there is an episode either side of this one. The engine answers "no" for a film and for
     // live, so the two buttons appear only where they mean something.
@@ -412,7 +412,7 @@ private fun TransportRow(
             RoundControl(MobileIcons.FastRewind, R.string.player_skip_back) { onSkipLive(false) }
         }
         RoundControl(
-            icon = if (playing) MobileIcons.Pause else MobileIcons.PlayArrow,
+            icon = if (playRequested) MobileIcons.Pause else MobileIcons.PlayArrow,
             labelRes = R.string.settings_remote_action_play_pause,
             size = 68.dp,
             onClick = { player.togglePlayPause() },
