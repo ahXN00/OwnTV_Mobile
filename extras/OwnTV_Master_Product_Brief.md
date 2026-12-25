@@ -80,7 +80,8 @@ The same two engines as the television, behind the same `PlaybackEngine` interfa
 - **The fallback ladder** — core's `LiveLadder`: up to four rungs, each tried once,
   `ExoPlayer+HLS → ExoPlayer+TS → mpv+HLS → mpv+TS` or the same led by mpv. Both engines are watched:
   `LiveExoWatchdog` for one, a 35-second open watcher for the other. **Give up after** bounds the
-  whole tune, and a provider back-off does not count against it.
+  whole tune, and a provider back-off does not count against it. **Retry** on the error screen starts the
+  whole tune again, not only the engine that failed.
 - **Protected (DRM) channels** — Widevine and ClearKey, from a licence server or ClearKey keys written
   inline in the playlist — play on ExoPlayer, which outranks every other preference. They
   **cannot be recorded** — the CDM decrypts only into a secure decoder for immediate display, so a
@@ -253,7 +254,11 @@ Mobile-specific shapes:
   record, record-every-showing and favourite.
 - **Recording** from the guide, the channel list or the player, with the status pill appearing over
   the player in recordings-only mode so a running recording is visible during playback. A channel's
-  menu also schedules one by day, start and end (no guide needed) and stops a running one.
+  menu also schedules one by day, start and end (no guide needed) and stops a running one. A recording
+  waits out a network drop and goes on, and keeps a Wi-Fi lock while it runs. Channels are saved as `.ts`
+  or `.mp4`, separate picture and sound are put into one file, and on a FAT32 drive a long recording
+  continues in a second entry, **Title (2)**. A record-every-showing timer follows its programme when the
+  guide moves it. Sound that cannot be put together, like scrambling, is refused with a reason.
 - **Multiview** — up to four tiles, drawn through a **TextureView** rather than a SurfaceView,
   because a device has very few hardware video planes and a second SurfaceView gets audio and no
   picture. Landscape puts two per row; portrait stacks them.
@@ -276,7 +281,7 @@ Mobile-specific shapes:
 
 - **Downloads and recordings to a folder the user picks**, through SAF — `MediaTarget` and
   `MediaRoot` in core. Chosen over `MANAGE_EXTERNAL_STORAGE` because a media player will not be
-  granted it on Google Play. **Export** moves a finished file anywhere, asking for a *persistable*
+  granted it on Google Play. A picked folder is tested with a real file before it is taken. **Export** moves a finished file anywhere, asking for a *persistable*
   grant so the row still points at something playable next week.
 - **Faster downloads** — core adds connections while each helps, within the playlist's limit, writing
   in order; a failure states its reason, a missing file says so, and on a one-stream playlist playback

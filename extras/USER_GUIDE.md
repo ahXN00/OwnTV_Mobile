@@ -246,12 +246,13 @@ the current one. Select a server folder and **Use this folder**, or **This devic
 storage. Adding a server alone leaves the current location unchanged. Scheduled recordings and
 queued downloads keep their original targets. Existing files stay where they are.
 
-SMB receives live transport streams and HLS as they are recorded. Keep space on the phone for DASH
-processing and for recordings uploaded to WebDAV after capture. A recording whose stream dropped
+SMB receives channels that are saved as `.ts` while they are recorded. Keep space on the phone for
+channels saved as `.mp4` and for everything recorded to WebDAV: these are uploaded after capture. A recording whose stream dropped
 and reconnected is still kept on the server. Finished server files appear in Downloads under
 **Download servers**. Deleting a finished server download removes it from the list and leaves the
 file on the server; deleting an unfinished one also removes its partial file. Deleting a recording
-removes its file on the server.
+removes its file on the server; a failed one of which nothing had reached the server yet can be deleted while
+the server is offline.
 
 **Settings → Network → Check certificates on mpv** checks HTTPS certificates on the next
 playback. It starts off. A provider with an expired or untrusted certificate may stop playing
@@ -387,7 +388,8 @@ channel switches to live by itself instead of freezing.
 **Where:** full-screen player, on a channel with an archive
 Drag the live bar back, tap the rewind button, or use **Go back to…** for a list of times — its first
 row, when the guide knows what is on, is **Start of “…”**, back to the beginning of the programme on
-air. **Go live** returns.
+air. **Go live** returns. When the provider's piece of the archive ends, the rewind goes on with the next
+one, or returns to live when it has almost caught up.
 
 ### ⏸️ Pause and rewind channels without catch-up
 **Where:** **Settings → Live TV → Pause and rewind live TV**
@@ -408,23 +410,35 @@ going off — goes back to the live edge when you press Play; a shorter pause ca
   - Watch another channel for **2 minutes** and the copy you left is deleted at once — you have moved on.
   - After 5 minutes it is deleted anyway, and every copy is deleted when OwnTV starts. The 5 minutes
     are real time, the screen off included: come back later and the channel opens live.
-- Catch-up channels still rewind into the provider's archive. Protected (DRM) and encrypted channels
-  play as before, without a copy.
+- Catch-up channels still rewind into the provider's archive. Protected (DRM) and scrambled channels
+  play as before, without a copy — and so do channels that send their sound separately in a form one copy
+  cannot hold, for example with several languages to choose from.
 
 ### ⏺️ Record
 **Where:** long-press a programme in the Guide, or a channel in the list, or the **Record** button in
 the player
 **Record every showing** sets a standing rule; every rule is listed at the top of **Downloads → Live TV**
-under **Every showing**, and a tap offers **Stop recording every showing** (what was recorded stays). **Schedule recording…** in a channel's menu records it
+under **Every showing**, and a tap offers **Stop recording every showing** (what was recorded stays). When the
+guide moves one of those programmes to a slightly different time, its timer moves with it, and a recording
+already running goes on when the programme now ends later. **Schedule recording…** in a channel's menu records it
 between a day and times you pick, guide or not; an overlap with another recording is shown first. While
 a channel records, its menu offers **Stop recording**. Recordings land in **Downloads → Recordings**, and the
 status pill shows one running even over the player.
+
+**If the connection drops**, the recording waits, connects again by itself and goes on until the programme is
+over; the missing minutes are missing in the file. While it records, OwnTV asks Android to keep Wi-Fi awake,
+also with the screen off.
+
+**The files.** Most channels are saved as `.ts`, some as `.mp4`, depending on how the channel is sent. Drives
+formatted as **FAT32** — many USB sticks and SD cards — take no file over 4 GB, so a long recording goes on
+there in a second file with an entry of its own, **Title (2)**. Play, export and delete it like any other.
 
 > A recording costs one of your provider's connections and says so before it starts.
 
 > **Copy-protected channels cannot be recorded.** Where a provider protects a channel with DRM,
 > it can be watched but not saved — the protection is theirs, not OwnTV's. Asking to record one
-> stops straight away and tells you why, rather than leaving a file that will not play.
+> stops straight away and tells you why, rather than leaving a file that will not play. The same goes for
+> scrambled channels, and for the few that send their sound separately in a form that cannot be recorded.
 
 ---
 
@@ -618,7 +632,9 @@ download and watch** or **Keep downloading**, with **Don't ask again**; change t
 ### 📂 Choose where they are saved
 **Where:** Settings → App → **Download folder**
 Pick any folder with your phone's own folder picker, an SD card included, or a writable download
-server (see **WebDAV and SMB servers**). **Export** copies a
+server (see **WebDAV and SMB servers**). OwnTV first saves a small test file in the folder you pick; if that
+fails, it says so and keeps the folder you had. **Removable storage** in the list is OwnTV's own folder on that
+card or drive: uninstalling OwnTV deletes it with everything in it. **Export** copies a
 finished download or recording anywhere you like. If that folder goes missing — a card removed, or
 permission withdrawn — downloads go to OwnTV's own folder until it is back, and the Downloads screen
 says so.
@@ -641,7 +657,7 @@ Every gesture above also has a button on the control bar:
 | **Speed** | 0.5× to 2× |
 | **Subtitles · Audio** | Tracks (the language you pick is remembered per channel, film or series), plus subtitle search, a local file, **Find in folder** (a folder chosen once, best match first, optional automatic loading of the one matching file), subtitle timing and A/V sync. Both are always on the bar — a film with one soundtrack still has A/V sync. Scroll the panel to reach what is below the tracks |
 | **Previous · Next** | The episode either side of this one, beside play. Series only |
-| **⏮ · ⏭** | Live: the previous or next channel in the list you are watching, wrapping round at both ends. Shown when the list has two or more channels |
+| **⏮ · ⏭** | Live: the previous or next channel in the list you are watching, wrapping round at both ends. Shown when the list has two or more channels. "Next" on a headset or the phone's media controls does the same as ⏭ |
 | **Aspect** | Fit · Fill · Stretch · Original · Force 16:9 · Force 4:3 · Force 20:9 |
 | **Quality** | Only when the stream offers several picture sizes. Auto, or one size for what is playing now |
 | **Favourite** | Adds what is playing |
@@ -657,6 +673,10 @@ Every gesture above also has a button on the control bar:
 | **Info** | The technical readout (on mpv including **Interlacing**: none, deinterlaced by the player or by the phone, or not deinterlaced) — and **Report** appears while it is open |
 
 **Back stops the stream.** The mini-player button and the swipe down are what keep it playing.
+
+**Pause works while a channel or film is still loading**: it then stays paused until you press Play. **Retry** on
+the error screen tunes a live channel again from the start, with every engine your settings
+allow; after a failed rewind it goes on from the moment you had reached.
 
 **Turning the picture.** With the phone's auto-rotate on, the player turns sideways and follows the phone. With auto-rotate off, every video opens the way the app is shown (upright on a phone, sideways on a tablet) and the app returns that way when you leave it. Hold the phone the other way for a moment and a **rotate** button appears in the bottom-left corner for a few seconds; tap it to turn the picture, and again later to turn it back.
 
@@ -864,12 +884,13 @@ needs only the backup password. A locked profile stays locked after a restore.
 | Problem | Try this |
 |---|---|
 | A channel stutters or won't open | The **⇄** button in the player — compatibility mode |
-| Channel won't play at all | It already tried every engine and format. See More → **Error log** |
+| Channel won't play at all | It already tried every engine and format. **Retry** goes through them again. See More → **Error log** |
 | "Too many connections" | Wait — OwnTV counts down and retries by itself |
 | The screen keeps sleeping | Only if nothing is playing; check the channel actually started |
 | Stalker portal refuses the login | Re-check the MAC and your phone's **date & time** |
 | Guide is blank | Settings → Sources & guide → **EPG sources** — add a feed, sync it, then **Auto-match** |
 | A series says "Could not load the episodes" | The provider refused the episode list; the code in brackets (e.g. HTTP 407) says why. Stop any other stream on the account and open the series again |
+| "OwnTV cannot save files in this folder" | The card or drive may be write-protected or full. Pick another folder; the old one stays in use until then |
 | Downloads won't start | Settings → App — **Download over Wi-Fi only** may be on |
 | Nothing casts | The receiver has to decode it; raw MPEG-TS channels cannot be cast |
 | Update won't install | Android asks you to allow installs from OwnTV the first time |
