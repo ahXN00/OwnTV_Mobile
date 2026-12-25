@@ -72,7 +72,7 @@ The same two engines as the television, behind the same `PlaybackEngine` interfa
 - **Engine preference per section**, globally and **per playlist** — either engine first with the
   automatic handover, or one engine only with it switched off.
 - **Track memory** — the audio and subtitle language picked in the player is remembered per
-  channel, film and series (per profile).
+  channel, film and series (per profile), and can be reset for the profile in use.
 - **Per-playlist provider quirks** — catch-up time zone, "give up after" time and an HTTP Referer.
   The catch-up time zone defaults to **Automatic**: the Xtream panel's own zone, read at every sync.
 - **Per-channel compatibility mode** — the **⇄** button pins a channel to mpv and remembers it,
@@ -155,8 +155,9 @@ than growing.
   notification followed it for free. A stream a receiver cannot decode gets a readable, translated
   refusal rather than a silent failure. During takeover the phone waits briefly for local
   playback to stop and requests a fresh Stalker link.
-- **Playback preferences** — saved zoom and volume counts and resets follow the active profile.
-  All profiles share saved audio sync for a stream. Output latency stays on the device. Both engines
+- **Playback preferences** — saved zoom, volume and track-choice counts and resets follow the active
+  profile. All profiles share saved audio sync for a stream, and a remembered delay outranks the global
+  **Audio sync**. Output latency stays on the device. Both engines
   support Prefer SDR. Only ExoPlayer uses custom DNS for playback. The audio menu explains when
   hardware tunneling prevents a saved delay from taking effect.
 
@@ -168,7 +169,7 @@ and local files (one by hand, or **Find in folder** with optional automatic load
 language" from TMDB), A/V sync with a
 remember-this-delay, surround handling and 150% volume boost, Night mode and Volume leveling (both
 engines), a Dolby/DTS passthrough switch, Maximum video quality with a mobile-data limit and a per-item
-Quality button, and experimental tunneled playback — all core's, all shared.
+Quality button, **Free frame timing** and experimental tunneled playback — all core's, all shared.
 
 **Skip intro, recap, end credits and preview** from **TheIntroDB** — per part Off, a button or
 automatic; known end credits start the next-episode card and count the title as watched; an optional
@@ -247,7 +248,8 @@ The guide, catch-up, live rewind, auto-matching, guide offsets and multiple XMLT
 in EPG sources is the guide priority; plain XML, `.gz` or `.xz`) are core's
 and behave as they do on the television — including **Pause and rewind live TV** (a channel without
 catch-up saved on the phone while watched, kept through picture-in-picture and sound-only playback).
-Mobile-specific shapes:
+A refresh removes nothing stored unless the whole feed arrived, and finished programmes stay seven days on
+catch-up channels. Mobile-specific shapes:
 
 - The **three guide views** above, with a day strip, a jump-to-now button and a category filter.
 - A **programme sheet** whose synopsis is fetched when it opens, carrying watch, watch-from-start,
@@ -288,7 +290,8 @@ Mobile-specific shapes:
   pauses the download and asks whether to watch or keep downloading.
 - **Wi-Fi-only downloads** and a **data saver** that refuses to start a stream on mobile data.
 - **Backup & restore** — core's `.own` container, optionally encrypted, through the phone's own file
-  picker, with a PIN-gated profile checklist.
+  picker, with a PIN-gated profile checklist. Without a password the login inside a playlist or guide address
+  becomes `***`.
 - **Local sync** — the two devices pair over the LAN (QR code scanned with the camera, or picked from
   network discovery), preview exactly what a merge will change, and apply it deliberately. Hosting
   runs only while the screen is open. Deletions propagate as deletions. It is also offered on the

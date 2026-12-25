@@ -45,7 +45,8 @@ A backup made on the TV also restores here, encrypted ones included — and **Re
 what to bring back before it applies anything, so you can take the playlists and leave the old
 device's settings behind. The app opens once the restore is complete and starts downloading the
 restored playlists straight away. An Xtream playlist whose password was not in the backup waits
-instead: the last screen names it, and typing the password in that playlist's **Edit** form loads it. The eye
+instead: the last screen names it, and typing the password in that playlist's **Edit** form loads it — or the
+full address, where it shows `***`. The eye
 button on the password field shows the saved password.
 Later on, the full two-way version lives at
 More → [Local sync](#-local-sync-with-your-tv).
@@ -199,6 +200,12 @@ One HD" shows as "News One". **Also remove** takes your own words, separated by 
 the start or end of every name. Saving refreshes the playlist. Guide matching still uses the
 provider's names, channels you renamed in Customize keep your name, and favourites and history stay
 put. Switch it off and the next refresh brings the original names back.
+
+### 🗑️ Delete a playlist
+**Where:** Settings → Sources & guide → Playlists → tap a playlist → **Delete**
+Removes the playlist with its channels, movies and series from every profile, and with them the
+favourites, history, resume points, manual order and reminders that belonged to it. Adding the same
+playlist again does not bring those back. Downloads and recordings stay.
 
 ### Jellyfin
 
@@ -359,6 +366,10 @@ carries, set a User-Agent, pick a refresh interval — which can be **every N da
 whether to use that feed's channel logos. The refresh runs when the app opens or comes back, and
 waits while something is playing.
 
+A refresh keeps the guide you have until the new one has arrived: if the server answers with an error
+page, an empty guide or half a file, nothing stored is lost. While a feed refreshes, its row keeps showing
+the channels and programmes it holds, with **Syncing** or **Queued…** beside it.
+
 When two feeds list the same channel, the one higher on the list is used. Tap a feed and choose
 **Move up** or **Move down** to set the order; a lower feed still fills any hours the higher one
 leaves empty.
@@ -366,7 +377,8 @@ leaves empty.
 **Guide days to keep** is under Settings → Sources & guide → Guide & catch-up, beside EPG time offset: how many days of upcoming guide to store, 1–14, seven
 by default. The same number decides how much is downloaded, how much is kept, and how many days the
 strip above the guide offers. Old programmes are kept only on channels with catch-up, since those are
-the only ones that can play them back. With catch-up channels the day list also goes back up to a
+the only ones that can play them back: up to seven days, even when the provider's newer guide no longer lists
+them. With catch-up channels the day list also goes back up to a
 week, and the past days of their guide come from the provider's archive as their rows come on screen.
 
 A large guide takes a while, and it **keeps downloading when the screen goes off** — a notification
@@ -655,7 +667,7 @@ Every gesture above also has a button on the control bar:
 | **Go live** | Back to the live edge |
 | **Volume · Brightness** | Sliders, with a mute row |
 | **Speed** | 0.5× to 2× |
-| **Subtitles · Audio** | Tracks (the language you pick is remembered per channel, film or series), plus subtitle search, a local file, **Find in folder** (a folder chosen once, best match first, optional automatic loading of the one matching file), subtitle timing and A/V sync. Both are always on the bar — a film with one soundtrack still has A/V sync. Scroll the panel to reach what is below the tracks |
+| **Subtitles · Audio** | Tracks (the language you pick is remembered per channel, film or series), plus subtitle search, a local file, **Find in folder** (a folder chosen once, best match first, optional automatic loading of the one matching file), subtitle timing and A/V sync. Downloaded subtitles are removed after 180 days without use, except those of downloaded films and episodes. Both are always on the bar — a film with one soundtrack still has A/V sync. Scroll the panel to reach what is below the tracks |
 | **Previous · Next** | The episode either side of this one, beside play. Series only |
 | **⏮ · ⏭** | Live: the previous or next channel in the list you are watching, wrapping round at both ends. Shown when the list has two or more channels. "Next" on a headset or the phone's media controls does the same as ⏭ |
 | **Aspect** | Fit · Fill · Stretch · Original · Force 16:9 · Force 4:3 · Force 20:9 |
@@ -840,8 +852,9 @@ finds any setting by its name, and **Quick** holds the rows you pin yourself by 
 | **Movies & Series player** (+ per playlist) | Player | Which engine opens films and episodes |
 | **Catch-up time zone** | Sources & guide | **Automatic** (default) uses the Xtream panel's own zone; Device or a fixed offset otherwise |
 | **Catch-up time zone per playlist** | Sources & guide | One provider's archive on a different clock (quarter-hour zones included) |
-| **Live latency** (+ per playlist) | Live TV | Closer to live, or steadier |
-| **Pre-buffer** (+ per playlist) | Live TV | Collect a few seconds first on a flaky provider |
+| **Live latency** (+ per playlist) | Live TV | Closer to live, or steadier. **Low latency**, or a **Custom** value under 8 seconds, asks first |
+| **Pre-buffer** (+ per playlist) | Live TV | Collect a few seconds first on a flaky provider. A playlist with its own value keeps it |
+| **Hardware decoding** | Picture | On for smooth 4K and less heat; off only to diagnose. A film that is playing changes over at once, in its place |
 | **Multiview** | Watching & recording | Off by default; also sets the tile ceiling |
 | **Record what I'm watching** | Watching & recording | Adds the Record button to the player |
 | **Auto frame rate for films and series** · **for Live TV** | Picture | Two switches; an earlier single setting carries into both. Off by default; full screen, seamless switches only; warns where the display can't be asked |
@@ -851,8 +864,10 @@ finds any setting by its name, and **Quick** holds the rows you pin yourself by 
 | **Delay for this output** | Sound & subtitles | An audio delay for the output playing now — Bluetooth, the phone's speakers, headphones, HDMI — each saved on this device only |
 | **FFmpeg audio for ExoPlayer** | Sound & subtitles | Decode sound the phone has no decoder for. Off by default; applies after a restart |
 | **Saved zoom** · **Saved volume** | Picture · Sound & subtitles | Each count and reset applies only to your current profile. Resetting one keeps the other |
-| **Saved audio sync** | Sound & subtitles | Reset clears saved corrections for all profiles. The Audio menu shows when tunneling prevents a saved delay from taking effect |
-| **Prefer SDR** | Picture | Both ExoPlayer and mpv prefer SDR when the stream offers both SDR and HDR. Off by default |
+| **Saved track choices** | Sound & subtitles | The audio and subtitle languages picked in the player, subtitles off included. Reset forgets them for your current profile |
+| **Saved audio sync** | Sound & subtitles | A remembered delay wins over **Audio sync**. Reset clears saved corrections for all profiles. The Audio menu shows when tunneling prevents a saved delay from taking effect |
+| **Prefer SDR** | Picture | Both ExoPlayer and mpv prefer SDR when the stream offers both SDR and HDR. Off by default; applies from the next channel or film |
+| **Free frame timing** | Picture | For a picture that stutters on ExoPlayer but is smooth on mpv: each frame is shown at its own time. Off by default; applies at once on live TV, to films from the next one |
 | **Dolby and DTS passthrough** · **Night mode** · **Volume leveling** | Sound & subtitles | Send Dolby/DTS undecoded (on) or decode in the app; turn loud scenes down; even out loudness between channels. Night mode and leveling work on both engines |
 | **Maximum video quality** · **Maximum quality on mobile data** | Picture | The highest picture played when a stream offers several; the mobile-data limit follows a Wi-Fi ⇄ mobile switch while playing |
 | **Software decoding above 1080p** | Picture | Off. Lets 4K play in software when hardware decoding is off or fails; only for a fast phone |
@@ -870,6 +885,8 @@ finds any setting by its name, and **Quick** holds the rows you pin yourself by 
 **Where:** More → **Backup & Restore**
 One `.own` file with your profiles, sources, settings and downloaded subtitles, **optionally
 encrypted with your own password**. Choose which profiles travel. Restores a television backup too.
+Without a password, passwords and PINs are left out and the login inside a playlist or guide address is
+replaced by `***`; after a restore, enter the full address again where you see it.
 
 **Same name on both sides:** restoring a profile whose name is already here asks, per profile:
 **Merge into it** (keep what it has, add the backup's), **Replace it** (clear its data here for the
