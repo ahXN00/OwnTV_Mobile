@@ -11,6 +11,28 @@
 ## v1.1.4 — unreleased
 
 ### 🐛 Fixes
+- **A download folder that cannot be used is said at once** `bc916605`
+- **Questions no longer cover the small window** `48eb119a`
+- **The clock no longer pushes the lock and cast buttons over each other in the upright player** `c7f5c618`
+- **The picture comes at once after a 4K channel changes its place on the screen** `a2905db0`
+- **Retry tunes a channel again as a whole, Pause works while something loads, and Next on a media card changes the channel** `c78d32e5`
+- **Pause while a film starts on ExoPlayer is kept, and Play during a zap leaves the old channel alone** `ahXN00/OwnTV_Core@9f62b8ae`
+- **An interrupted recording keeps the time it ended** `ahXN00/OwnTV_Core@4c103de1`
+- **A recording in a picked folder is named after what is inside it** `ahXN00/OwnTV_Core@cf75b066`
+- **4K channels with Dolby 5.1 no longer play too slowly when the app decodes the sound** `ahXN00/OwnTV_Core@2a367c2e`
+- **A live channel on mpv comes back by itself after a longer connection loss** `ahXN00/OwnTV_Core@22077ac5`
+- **Pause pressed while a catch-up programme's address is fetched is kept** `ahXN00/OwnTV_Core@4c53686e`
+- **A 4K channel that stutters after going back to full screen recovers** `ahXN00/OwnTV_Core@ac6a8b81`
+- **Next on a headset or media card changes the live channel, and Play/Pause buttons show Pause while loading** `ahXN00/OwnTV_Core@9ae3ca07`
+- **Pause pressed while a live channel is still opening is kept** `ahXN00/OwnTV_Core@cb1cdfe8`
+- **A stopped recording frees its channel at once, and an interrupted one on a server is kept** `ahXN00/OwnTV_Core@498ecb1d`
+- **DASH channels are recorded without holes, and a picture and sound pair is never lost** `ahXN00/OwnTV_Core@21700551`
+- **Timers follow a moved programme, downloads send the playlist's headers, and a folder is tested when picked** `ahXN00/OwnTV_Core@a7ad4d56`
+- **Retry tunes a live channel again as a whole, and Pause works while a channel or film still loads** `ahXN00/OwnTV_Core@969411e6`
+- **Recordings and rewind read HLS the same way, and recordings survive drops, FAT32 drives and separate sound** `ahXN00/OwnTV_Core@b8296557`
+- **Pause and rewind live: a channel opened twice at once shares one connection** `ahXN00/OwnTV_Core@0aaa950b`
+- **ExoPlayer live: volume, tracks and quality survive every restart, slow servers get time, one sound repair per channel** `ahXN00/OwnTV_Core@c3a3abd1`
+- **Rewind of a live channel goes on for streams that never flag their keyframes** `ahXN00/OwnTV_Core@adee1713`
 - **An empty category no longer closes the app** `4e6898bf`
 - **A channel remembered as sound only plays in the docked bar, not on a black full screen** `8e3f61e3`
 - **The picture no longer freezes when full screen opens or closes with rotation on** `b284dc89`
