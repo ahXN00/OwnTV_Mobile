@@ -1266,6 +1266,8 @@ fun PlayerScreen(
             // the numbers at all.
             onTuneToNumber = if (showChannelNumbers) tuner::tuneByNumber else null,
             catchup = catchup,
+            // "Watch from start" there closes the list too, categories included: the programme takes the picture.
+            onProgrammeFromGuide = { sheet = null },
             programmeEndMs = if (channel != null) nowNext?.now?.stopMs else null,
             // Back out of a channel list returns to the categories, not out of the player's sheets.
             onDismiss = { if (open == PlayerSheet.CHANNELS) playerCategory = null else sheet = null },

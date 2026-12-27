@@ -605,7 +605,7 @@ internal fun LiveGuideGrid(
 
 /** "Today", "Tomorrow", "Yesterday", else "Wed 14 Oct" in the locale's own order. */
 @Composable
-private fun dayLabel(offset: Int): String {
+internal fun dayLabel(offset: Int): String {
     val locale = LocalConfiguration.current.locales[0]
     return when (offset) {
         0 -> stringResource(R.string.content_epg_today)
