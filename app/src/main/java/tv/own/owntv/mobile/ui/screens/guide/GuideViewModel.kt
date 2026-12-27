@@ -414,6 +414,7 @@ class GuideViewModel(
                             customCategoryDao = customCategoryDao,
                             contextKey = { folderContextKeys.value[it] },
                             hasManualOrder = { it in orderedContexts.value },
+                            linkedFolders = cust::foldersOf,
                         )
                     }.flow.map { paging ->
                         paging.applyCustomizations(key, cust, hidden).applyGuideSort(sort, favorites)

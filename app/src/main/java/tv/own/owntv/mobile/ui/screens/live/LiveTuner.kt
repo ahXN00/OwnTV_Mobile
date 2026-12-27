@@ -18,6 +18,7 @@ import kotlinx.coroutines.withContext
 import tv.own.owntv.core.content.AdultCategoryClassifier
 import tv.own.owntv.core.customize.CustomizationStore
 import tv.own.owntv.core.customize.CustomizeKeys
+import tv.own.owntv.core.content.listChannels
 import tv.own.owntv.core.customize.sealsItemIn
 import tv.own.owntv.core.customize.SectionCustomizations
 import tv.own.owntv.core.database.dao.CategoryDao
@@ -1086,7 +1087,7 @@ class LiveTuner(
                         limit = SIBLING_LIMIT,
                     )
                 }
-                is LiveKey.Custom -> customCategoryDao.snapshotChannels(c.profileId, key.id, ids, settings.sortLive.first() == SettingsRepository.SortMode.ALPHA, SIBLING_LIMIT)
+                is LiveKey.Custom -> customCategoryDao.listChannels(c.profileId, key.id, ids, cust.foldersOf(key.id), settings.sortLive.first(), SIBLING_LIMIT)
                 else -> emptyList()
             }
             raw.filter { tv.own.owntv.core.live.isChannelVisible(it, cust, hidden, key) }

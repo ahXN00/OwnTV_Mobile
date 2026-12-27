@@ -110,7 +110,7 @@ internal fun SpanHideDialog(
 
 /**
  * The long-press menu a folder or an item shares: rename, hide, the four moves, and the three span
- * starts. [onDelete], [onMoveTo], [onRemoveFromCategory] and [onRename] are left out where they do not apply.
+ * starts. [onDelete], [onLinkFolders], [onMoveTo], [onRemoveFromCategory] and [onRename] are left out where they do not apply.
  */
 @Composable
 internal fun RowActionsSheet(
@@ -126,6 +126,7 @@ internal fun RowActionsSheet(
     onMoveTo: (() -> Unit)? = null,
     onRemoveFromCategory: (() -> Unit)? = null,
     onDelete: (() -> Unit)? = null,
+    onLinkFolders: (() -> Unit)? = null,
 ) {
     MobileBottomSheet(onDismissRequest = onDismiss) {
         tv.own.owntv.mobile.ui.stage.StageSheetHeader(title)
@@ -150,6 +151,9 @@ internal fun RowActionsSheet(
         tv.own.owntv.mobile.ui.stage.StageMenuItem(stringResource(R.string.settings_customize_span_hide), onClick = onSpanHide, icon = MobileIcons.VisibilityOff)
         tv.own.owntv.mobile.ui.stage.StageMenuItem(stringResource(R.string.settings_customize_span_move), onClick = onSpanMove, icon = MobileIcons.SwapVert)
         tv.own.owntv.mobile.ui.stage.StageMenuItem(stringResource(R.string.settings_customize_span_rename), onClick = onSpanRename, icon = MobileIcons.Edit)
+        if (onLinkFolders != null) {
+            tv.own.owntv.mobile.ui.stage.StageMenuItem(stringResource(R.string.settings_linked_folders), onClick = onLinkFolders, icon = MobileIcons.Folder)
+        }
         if (onDelete != null) {
             tv.own.owntv.mobile.ui.stage.StageMenuItem(stringResource(R.string.common_delete), onClick = onDelete, icon = MobileIcons.Delete, danger = true)
         }

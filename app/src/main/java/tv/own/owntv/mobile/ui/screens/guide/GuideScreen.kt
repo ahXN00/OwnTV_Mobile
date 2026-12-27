@@ -76,6 +76,7 @@ import tv.own.owntv.core.live.ProviderTags
 import tv.own.owntv.core.model.RecordingStatus
 import tv.own.owntv.core.settings.SettingsRepository
 import tv.own.owntv.mobile.R
+import tv.own.owntv.mobile.ui.components.LinkFolderSheet
 import tv.own.owntv.mobile.ui.components.ChannelLogoImage
 import tv.own.owntv.mobile.ui.components.MobileBottomSheet
 import tv.own.owntv.mobile.ui.components.MobileIcons
@@ -188,6 +189,7 @@ fun GuideScreen(
     var categoryMenuFor by remember { mutableStateOf<LiveCategory?>(null) }
     val lock = tv.own.owntv.mobile.ui.categorylock.rememberCategoryLock(tv.own.owntv.core.model.MediaType.LIVE)
     var restoreFor by remember { mutableStateOf<LiveCategory?>(null) }
+    var linkFor by remember { mutableStateOf<LiveCategory?>(null) }
     var dayOpen by remember { mutableStateOf(false) }
     var orderOpen by remember { mutableStateOf(false) }
     var searching by remember { mutableStateOf(query.isNotEmpty()) }
@@ -443,6 +445,16 @@ fun GuideScreen(
             onDismiss = { categoryMenuFor = null },
             locked = tv.own.owntv.mobile.ui.categorylock.lockMenuState(category.key, category.locked),
             onToggleLock = { lock.toggleLock(category.key) },
+            onLinkFolder = if (category.key is LiveKey.Folder && !category.sealed) ({ linkFor = category }) else null,
+        )
+    }
+    linkFor?.let { category ->
+        LinkFolderSheet(
+            folderName = remember(category) { ProviderTags.parse(category.title.orEmpty()).name },
+            targets = live.customCategories.collectAsStateWithLifecycle().value,
+            onNewCategory = live::createCustomCategory,
+            onLink = { id -> (category.key as? LiveKey.Folder)?.let { live.linkFolder(it, id) } },
+            onDismiss = { linkFor = null },
         )
     }
     restoreFor?.let { category ->
