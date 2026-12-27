@@ -67,7 +67,7 @@ sealed interface ChannelSearch {
     /** The match is being fetched afresh to judge Find channels' window. */
     data object Checking : ChannelSearch
     data class Closed(val window: WatchWindow) : ChannelSearch
-    data object NotSearched : ChannelSearch
+    data class NotSearched(val remembered: ChannelEntity? = null) : ChannelSearch
     data object Searching : ChannelSearch
     data class Found(val options: List<WatchOption>) : ChannelSearch
 }
@@ -411,13 +411,13 @@ class SportsViewModel(
         }.distinctUntilChanged()
         val search = combine(config, hasPlaylist, findAsked, window) { c, has, asked, w -> listOf(c, has, asked, w) }.transformLatest { (cv, hv, av, w) ->
             val c = cv as SportsConfig
-            if (!(hv as Boolean)) return@transformLatest emit(ChannelSearch.NotSearched)
+            if (!(hv as Boolean)) return@transformLatest emit(ChannelSearch.NotSearched())
             if (w == null) return@transformLatest emit(ChannelSearch.Checking)
             if (w != WatchWindow.Open) return@transformLatest emit(ChannelSearch.Closed(w as WatchWindow))
             val found = watchReader.found(m) { SportsMemory.rememberedFor(c, it) }
             when {
                 found != null -> emit(ChannelSearch.Found(found))
-                !(av as Boolean) -> emit(ChannelSearch.NotSearched)
+                !(av as Boolean) -> emit(ChannelSearch.NotSearched(watchReader.remembered(m) { SportsMemory.rememberedFor(c, it) }))
                 else -> {
                     emit(ChannelSearch.Searching)
                     emit(ChannelSearch.Found(watchReader.watchFor(listOf(m)) { SportsMemory.rememberedFor(c, it) }[m.key].orEmpty()))
