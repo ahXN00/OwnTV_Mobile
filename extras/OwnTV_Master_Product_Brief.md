@@ -128,6 +128,13 @@ channel. Every tool panel is a bottom sheet capped at the landscape-aware sheet 
 inside it, because the player is always landscape and an uncapped sheet drops its last rows rather
 than growing.
 
+Without a rewind copy, a live HLS or DASH channel that has fallen behind after a pause or a stall says how
+far (**12s behind live**) and offers **Go live**. A plain TS channel on ExoPlayer cannot be measured and
+shows nothing.
+
+In the player's channel list, holding a channel or tapping its guide icon opens its days and programmes
+over the list, with Watch, Watch from start, Record and Remind; closing returns to the same place.
+
 ### 2.3 The mobility layer — what only a phone has
 
 - **Picture-in-Picture** — leaving the app while the picture is full screen carries it into the
@@ -249,6 +256,14 @@ top. Predictive back is on.
   follows a profile switch at once; *TV Guide follows Live TV* (Browsing & lists) shares it with the Guide.
 - **More** (the avatar) — the profile and Switch, Settings, Downloads, Files, Favourites, History, Backup,
   Local sync, the error log and About.
+
+Playlists can be moved up and down in **Settings → Playlists** (Jellyfin servers among themselves). Every
+list across playlists follows that order, the guide, search and favourites included, and a playlist keeps
+the colour of its mark.
+
+A custom category can follow whole provider folders (**Add to a category of mine** on a folder, or
+**Linked folders** in Customize): new items appear by themselves, a followed folder may be hidden, a locked
+one stays locked, a single item of it cannot be taken out by itself, and the links are kept in backups.
 
 ### 3.3 Long-press, everywhere
 
