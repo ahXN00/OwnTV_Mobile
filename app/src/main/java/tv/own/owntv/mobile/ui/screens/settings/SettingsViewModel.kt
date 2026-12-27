@@ -34,6 +34,7 @@ import tv.own.owntv.core.database.entity.TrendingSnapshotEntity
 import tv.own.owntv.core.database.entity.nameKeyOf
 import tv.own.owntv.core.metadata.MetadataBudget
 import tv.own.owntv.core.metadata.MetadataBudgetStatus
+import tv.own.owntv.core.metadata.TmdbRoutes
 import tv.own.owntv.core.metadata.MetadataConfig
 import tv.own.owntv.core.metadata.MetadataProvider
 import tv.own.owntv.core.metadata.profileAllowsAdultMetadata
@@ -87,6 +88,7 @@ class SettingsViewModel(
     private val playbackPrefs: PlaybackPrefsStore,
     private val metadataProvider: MetadataProvider,
     private val metadataBudget: MetadataBudget,
+    private val tmdbRoutes: TmdbRoutes,
     private val xtreamClient: XtreamClient,
     private val stalkerClient: StalkerClient,
     private val stalkerAuth: StalkerAuthManager,
@@ -520,13 +522,16 @@ class SettingsViewModel(
 
     val metadataTier: StateFlow<MetadataConfig.Tier> = settings.metadataConfigFlow
         .map { it.tier }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MetadataConfig.Tier.DEFAULT_WORKER)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MetadataConfig.Tier.BUILT_IN)
 
     /**
      * What is left of this install's allowance. Only meaningful on the shared default Worker — an own
      * key or a self-hosted server is the user's own resource and is never metered, so the page hides
      * this on those two rather than showing a limit that does not exist.
      */
+    /** The built-in service is on the shared Worker right now, the one route with an allowance. */
+    val metadataOnWorker: StateFlow<Boolean> = tmdbRoutes.onWorker
+
     private val _metadataBudgetStatus = MutableStateFlow<MetadataBudgetStatus?>(null)
     val metadataBudgetStatus: StateFlow<MetadataBudgetStatus?> = _metadataBudgetStatus.asStateFlow()
 
