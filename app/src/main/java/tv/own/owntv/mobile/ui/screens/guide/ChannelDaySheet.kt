@@ -84,7 +84,8 @@ internal fun ChannelDaySheet(
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             items((-past until futureDays).toList(), key = { it }) { offset ->
-                StageTool(onClick = { day = offset }, value = dayLabel(offset), on = offset == day)
+                // As the label: a tool's value takes the width left in its row, and a scrolling row has none to give.
+                StageTool(onClick = { day = offset }, label = dayLabel(offset), on = offset == day)
             }
         }
         val rows = programmes
