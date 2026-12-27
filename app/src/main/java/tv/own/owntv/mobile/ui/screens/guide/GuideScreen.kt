@@ -68,6 +68,7 @@ import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import tv.own.owntv.core.database.entity.ChannelEntity
 import tv.own.owntv.core.database.entity.EpgProgrammeEntity
+import tv.own.owntv.core.parser.EpgDetails
 import tv.own.owntv.core.epg.displayLogoUrl
 import tv.own.owntv.core.categorylock.SealedCategoryAction
 import tv.own.owntv.core.live.LiveKey
@@ -724,7 +725,7 @@ private fun GuideTopBlock(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(top = 2.dp),
             )
-            programmeDetailsLine(full)?.let {
+            programmeDetailsLine(full.details)?.let {
                 Text(it, style = stageText(11f, 500), color = palette.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -827,9 +828,8 @@ internal fun programmeEyebrow(p: EpgProgrammeEntity, now: Long, channelName: Str
 
 /** "Animation · Family · 2023 · FSK 0" — only what the feed provides (the length is in the eyebrow). */
 @Composable
-private fun programmeDetailsLine(p: EpgProgrammeEntity): String? {
-    val d = p.details
-    return (d.categoryList + listOfNotNull(d.episode, d.year?.let(::formatYear), d.rating))
+internal fun programmeDetailsLine(d: EpgDetails, length: String? = null): String? {
+    return (d.categoryList + listOfNotNull(d.episode, d.year?.let(::formatYear), d.rating, length))
         .takeIf { it.isNotEmpty() }?.joinToString(stringResource(R.string.content_epg_bits_separator))
 }
 
