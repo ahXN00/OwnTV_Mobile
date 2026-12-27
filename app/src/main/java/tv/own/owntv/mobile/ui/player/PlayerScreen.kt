@@ -880,7 +880,7 @@ fun PlayerScreen(
                 isLive && (atLiveEdge || hasLocalCopy) && channel?.drmConfig == null
             },
             onBack = stopAndExit,
-            onGoLive = tuner::goToLive,
+            goLive = tuner.goLive,
             onScrubLive = tuner::scrubLive,
             onSkipLive = tuner::skipLive.takeIf { archiveWindowSec > 0 },
             liveGaps = tuner::timeshiftGaps,

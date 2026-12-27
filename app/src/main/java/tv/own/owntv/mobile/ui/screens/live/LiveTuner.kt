@@ -1394,6 +1394,14 @@ class LiveTuner(
         _channel.value?.let { ch -> live.launch { open(ch) } }
     }
 
+    /** The player's "behind live" state and its button. While casting, the picture is on the other device and
+     *  nothing here knows its delay. */
+    val goLive = tv.own.owntv.mobile.ui.player.PlayerGoLive(
+        behindLiveMs = live.behindLiveMs.map { ms -> ms.takeUnless { casting() } },
+        leaveRewind = ::goToLive,
+        jump = live::goToLive,
+    )
+
     /**
      * Turn one point in the archive into a playing stream — the "URL out" half of [LiveTimeshift].
      * Returns the instant the archive really starts at (on the minute for Xtream), or null when no
