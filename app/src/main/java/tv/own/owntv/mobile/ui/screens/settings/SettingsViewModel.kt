@@ -132,6 +132,11 @@ class SettingsViewModel(
     val profiles: StateFlow<List<ProfileEntity>> = profileDao.observeAll()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
+    /** Moves a playlist one place in its group; every list that shows or merges playlists follows. */
+    fun movePlaylist(source: SourceEntity, up: Boolean) {
+        viewModelScope.launch { sourceRepository.move(settings.activeProfileId.first(), source.id, up) }
+    }
+
     fun syncState(sourceId: Long): Flow<CatalogSyncState> = catalogSync.observeSync(sourceId)
 
     private data class TrendingSettingsData(

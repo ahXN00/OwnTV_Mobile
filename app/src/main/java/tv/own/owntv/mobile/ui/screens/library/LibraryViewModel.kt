@@ -283,7 +283,7 @@ class LibraryViewModel(
     /** Which playlist a poster or row comes from — only when more than one is shown, as on Live TV. */
     val playlistMarks: StateFlow<Map<Long, PlaylistMark>> = combine(ctx, mediaType) { c, type ->
         if (c.sourceIdsFor(type).size < 2) emptyMap()
-        else c.sources.withIndex().associate { (i, s) -> s.id to PlaylistMark.of(s.name, i) }
+        else PlaylistMark.forSources(c.sources)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
 
     /** Hide and reorder a category from the strip, through the same editor Settings → Customize uses. */

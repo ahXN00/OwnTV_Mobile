@@ -353,13 +353,12 @@ class LiveViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
 
     /**
-     * The Stage playlist mark per source, coloured by the playlist's position in the
-     * profile's list — the TV's rule. Empty with one playlist, like [providerNames].
+     * The Stage playlist mark per source; a playlist keeps its colour when the list is reordered. Empty with one playlist, like [providerNames].
      */
     val playlistMarks: StateFlow<Map<Long, PlaylistMark>> = ctx
         .map { c ->
             if (c.liveSourceIds.size < 2) emptyMap()
-            else c.sources.withIndex().associate { (i, s) -> s.id to PlaylistMark.of(s.name, i) }
+            else PlaylistMark.forSources(c.sources)
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
 

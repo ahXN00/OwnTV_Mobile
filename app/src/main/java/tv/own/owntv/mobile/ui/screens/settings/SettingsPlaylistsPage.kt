@@ -75,6 +75,8 @@ fun SettingsPlaylistsPage(
     val allSources by vm.sources.collectAsStateWithLifecycle()
     // Online playlists first, then the home servers: the order the page shows its two groups in.
     val sources = remember(allSources) { allSources.sortedBy { it.type == SourceType.JELLYFIN } }
+    val names = sources.associate { it.id to it.displayName() }
+    val marks = remember(names, sources) { PlaylistMark.forSources(sources) { names.getValue(it.id) } }
     val destination = org.koin.compose.koinInject<tv.own.owntv.core.download.DownloadDestination>()
     val webdav by destination.servers.collectAsStateWithLifecycle()
     val defaultId by vm.defaultSourceId.collectAsStateWithLifecycle()
@@ -109,7 +111,7 @@ fun SettingsPlaylistsPage(
             item(key = source.id) {
                 PlaylistRow(
                     source = source,
-                    index = index,
+                    mark = marks.getValue(source.id),
                     isDefault = source.id == defaultId,
                     expiry = expiry[source.id],
                     isDeleting = source.id in deleting,
@@ -135,16 +137,24 @@ fun SettingsPlaylistsPage(
         }
     }
 
-    // The playlist's header, then Re-sync · Re-sync and remove · Edit · Names · Info · Auto refresh · Default · Delete.
+    // The playlist's header, then Re-sync · Re-sync and remove · Edit · Names · Move · Info · Auto refresh · Default · Delete.
     menuSource?.let { source ->
         val syncing = vm.syncState(source.id).collectAsStateWithLifecycle(CatalogSyncState.Idle).value.isActive
         val counts = vm.contentCounts(source.id).collectAsStateWithLifecycle(null).value
         val close = { menuSource = null }
+        // Playlists and home servers are two lists on this page, so each has an order of its own.
+        val group = sources.filter { (it.type == SourceType.JELLYFIN) == (source.type == SourceType.JELLYFIN) }
+        val place = group.indexOfFirst { it.id == source.id }
+        val movable = group.size > 1 && place >= 0
         MobileBottomSheet(onDismissRequest = close) {
             StageSheetHeader(
                 source.displayName(),
-                subtitle = typeLine(source, counts?.breakdownText(LocalResources.current)),
-                leading = { StagePlaylistMark(PlaylistMark.of(source.displayName(), sources.indexOf(source))) },
+                subtitle = listOfNotNull(
+                    typeLine(source, counts?.breakdownText(LocalResources.current)),
+                    if (movable) stringResource(R.string.settings_sources_place, place + 1, group.size) else null,
+                ).joinToString("\n"),
+                subtitleLines = 4,
+                leading = { marks[source.id]?.let { StagePlaylistMark(it) } },
             )
             if (syncing) {
                 StageMenuItem(stringResource(R.string.settings_sources_cancel), onClick = { vm.cancelResync(source); close() }, icon = MobileIcons.Close)
@@ -160,6 +170,21 @@ fun SettingsPlaylistsPage(
             }
             if (!jellyfin) {
                 StageMenuItem(stringResource(R.string.settings_sources_clean_names), onClick = { namesFor = source; close() }, icon = MobileIcons.AutoAwesome)
+            }
+            // The sheet stays open, so a playlist can be moved several places and its line shows where it is.
+            if (movable) {
+                StageMenuItem(
+                    stringResource(R.string.settings_row_menu_move_up),
+                    onClick = { vm.movePlaylist(source, up = true) },
+                    icon = MobileIcons.KeyboardArrowUp,
+                    enabled = place > 0,
+                )
+                StageMenuItem(
+                    stringResource(R.string.settings_row_menu_move_down),
+                    onClick = { vm.movePlaylist(source, up = false) },
+                    icon = MobileIcons.KeyboardArrowDown,
+                    enabled = place < group.lastIndex,
+                )
             }
             // "Info", not "Test": the expensive measurement lives behind Re-test inside the sheet.
             StageMenuItem(stringResource(R.string.settings_sources_info), onClick = { vm.testSource(source); close() }, icon = MobileIcons.Info)
@@ -337,7 +362,7 @@ private fun typeLine(source: SourceEntity, counts: String?): String {
 @Composable
 private fun PlaylistRow(
     source: SourceEntity,
-    index: Int,
+    mark: PlaylistMark,
     isDefault: Boolean,
     expiry: String?,
     isDeleting: Boolean,
@@ -359,7 +384,7 @@ private fun PlaylistRow(
     StageSettingRow(
         title = source.displayName(),
         subtitle = listOf(first, second).filter { it.isNotBlank() }.joinToString("\n"),
-        leading = { StagePlaylistMark(PlaylistMark.of(source.displayName(), index)) },
+        leading = { StagePlaylistMark(mark) },
         onClick = onClick,
         onLongClick = onClick,
     ) {
