@@ -1,5 +1,7 @@
 package tv.own.owntv.mobile.ui.screens.settings
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.text.style.TextOverflow
 import tv.own.owntv.mobile.ui.components.MobileIcons
@@ -156,51 +158,54 @@ fun SettingsPlaylistsPage(
                 subtitleLines = 4,
                 leading = { marks[source.id]?.let { StagePlaylistMark(it) } },
             )
-            if (syncing) {
-                StageMenuItem(stringResource(R.string.settings_sources_cancel), onClick = { vm.cancelResync(source); close() }, icon = MobileIcons.Close)
-            } else {
-                StageMenuItem(stringResource(R.string.settings_sources_resync_now_full), onClick = { vm.resync(source); close() }, icon = MobileIcons.Refresh)
-                StageMenuItem(stringResource(R.string.settings_sources_resync_remove_full), onClick = { vm.resync(source, removeMissing = true); close() }, icon = MobileIcons.Refresh)
-            }
-            val jellyfin = source.type == SourceType.JELLYFIN
-            val editLabel = if (jellyfin && source.password == null) R.string.jellyfin_sign_in else R.string.settings_sources_edit
-            StageMenuItem(stringResource(editLabel), onClick = { editSource = source; close() }, icon = MobileIcons.Edit)
-            if (jellyfin && source.password != null) {
-                StageMenuItem(stringResource(R.string.jellyfin_sign_out), onClick = { vm.signOutJellyfin(source.id); close() }, icon = MobileIcons.Close)
-            }
-            if (!jellyfin) {
-                StageMenuItem(stringResource(R.string.settings_sources_clean_names), onClick = { namesFor = source; close() }, icon = MobileIcons.AutoAwesome)
-            }
-            // The sheet stays open, so a playlist can be moved several places and its line shows where it is.
-            if (movable) {
+            // A long menu scrolls: in landscape its last entries would otherwise be out of reach.
+            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+                if (syncing) {
+                    StageMenuItem(stringResource(R.string.settings_sources_cancel), onClick = { vm.cancelResync(source); close() }, icon = MobileIcons.Close)
+                } else {
+                    StageMenuItem(stringResource(R.string.settings_sources_resync_now_full), onClick = { vm.resync(source); close() }, icon = MobileIcons.Refresh)
+                    StageMenuItem(stringResource(R.string.settings_sources_resync_remove_full), onClick = { vm.resync(source, removeMissing = true); close() }, icon = MobileIcons.Refresh)
+                }
+                val jellyfin = source.type == SourceType.JELLYFIN
+                val editLabel = if (jellyfin && source.password == null) R.string.jellyfin_sign_in else R.string.settings_sources_edit
+                StageMenuItem(stringResource(editLabel), onClick = { editSource = source; close() }, icon = MobileIcons.Edit)
+                if (jellyfin && source.password != null) {
+                    StageMenuItem(stringResource(R.string.jellyfin_sign_out), onClick = { vm.signOutJellyfin(source.id); close() }, icon = MobileIcons.Close)
+                }
+                if (!jellyfin) {
+                    StageMenuItem(stringResource(R.string.settings_sources_clean_names), onClick = { namesFor = source; close() }, icon = MobileIcons.AutoAwesome)
+                }
+                // The sheet stays open, so a playlist can be moved several places and its line shows where it is.
+                if (movable) {
+                    StageMenuItem(
+                        stringResource(R.string.settings_row_menu_move_up),
+                        onClick = { vm.movePlaylist(source, up = true) },
+                        icon = MobileIcons.KeyboardArrowUp,
+                        enabled = place > 0,
+                    )
+                    StageMenuItem(
+                        stringResource(R.string.settings_row_menu_move_down),
+                        onClick = { vm.movePlaylist(source, up = false) },
+                        icon = MobileIcons.KeyboardArrowDown,
+                        enabled = place < group.lastIndex,
+                    )
+                }
+                // "Info", not "Test": the expensive measurement lives behind Re-test inside the sheet.
+                StageMenuItem(stringResource(R.string.settings_sources_info), onClick = { vm.testSource(source); close() }, icon = MobileIcons.Info)
                 StageMenuItem(
-                    stringResource(R.string.settings_row_menu_move_up),
-                    onClick = { vm.movePlaylist(source, up = true) },
-                    icon = MobileIcons.KeyboardArrowUp,
-                    enabled = place > 0,
+                    stringResource(R.string.setup_auto_refresh),
+                    onClick = { refreshFor = source; close() },
+                    icon = MobileIcons.Schedule,
+                    value = playlistRefreshLabel(playlistRefresh[source.id] ?: PlaylistRefresh()),
                 )
-                StageMenuItem(
-                    stringResource(R.string.settings_row_menu_move_down),
-                    onClick = { vm.movePlaylist(source, up = false) },
-                    icon = MobileIcons.KeyboardArrowDown,
-                    enabled = place < group.lastIndex,
-                )
+                StageSettingRow(
+                    title = stringResource(R.string.setup_default_playlist),
+                    icon = MobileIcons.StarBorder,
+                    minHeight = 48.dp,
+                    onClick = { vm.setDefaultSource(if (source.id == defaultId) -1L else source.id) },
+                ) { StageSwitch(source.id == defaultId) }
+                StageMenuItem(stringResource(R.string.settings_sources_delete), onClick = { confirmDelete = source; close() }, icon = MobileIcons.Delete, danger = true)
             }
-            // "Info", not "Test": the expensive measurement lives behind Re-test inside the sheet.
-            StageMenuItem(stringResource(R.string.settings_sources_info), onClick = { vm.testSource(source); close() }, icon = MobileIcons.Info)
-            StageMenuItem(
-                stringResource(R.string.setup_auto_refresh),
-                onClick = { refreshFor = source; close() },
-                icon = MobileIcons.Schedule,
-                value = playlistRefreshLabel(playlistRefresh[source.id] ?: PlaylistRefresh()),
-            )
-            StageSettingRow(
-                title = stringResource(R.string.setup_default_playlist),
-                icon = MobileIcons.StarBorder,
-                minHeight = 48.dp,
-                onClick = { vm.setDefaultSource(if (source.id == defaultId) -1L else source.id) },
-            ) { StageSwitch(source.id == defaultId) }
-            StageMenuItem(stringResource(R.string.settings_sources_delete), onClick = { confirmDelete = source; close() }, icon = MobileIcons.Delete, danger = true)
         }
     }
 
