@@ -180,6 +180,9 @@ remember-this-delay, surround handling and 150% volume boost, Night mode and Vol
 engines), a Dolby/DTS passthrough switch, Maximum video quality with a mobile-data limit and a per-item
 Quality button, **Free frame timing** and experimental tunneled playback — all core's, all shared.
 
+mpv lists teletext subtitles by language, one entry per language. **SDH** marks subtitles for the
+hard of hearing. ExoPlayer can’t show teletext subtitles.
+
 **Skip intro, recap, end credits and preview** from **TheIntroDB** — per part Off, a button or
 automatic; known end credits start the next-episode card and count the title as watched; an optional
 personal key; "Check TheIntroDB" in the film, series and episode menus. Core's logic, the same as the
@@ -209,6 +212,9 @@ top. Predictive back is on.
 
 - **Home** — a snapping full-width hero rail, **Now Trending** as either the detailed hero or a plain
   poster row, continue-watching rows, favourite movie and series rows, and favourite/recent channel rails in **Cards** or **On now**.
+  **Popular**, **Top rated** and **New in cinemas and on TV** show only films and series from the user’s
+  playlists. They default to off in **Settings → Layout → Home screen** and update only when OwnTV
+  can reach TMDB directly.
   Anything part-watched started from here obeys core's **Resume playback** mode — Always, Ask or
   Never — through one shared gate, so the six routes into a saved position cannot disagree.
 - **Live TV** — a categories sheet from the crumb, channel rows with number, logo, now/next,
@@ -218,7 +224,8 @@ top. Predictive back is on.
   one from Search opens in Live TV's preview.
 - **Sports** — the television's Sports section as built: Scores · Calendar · Leagues tabs sharing one set
   of sport and league buttons, team pages, ESPN scores for followed leagues, match
-  pages with Find channels (searched only on request), a filter sheet, Broadcasts, a Home row, the
+  pages with **Watch on &lt;channel&gt;** before **Find channels** when the last channel used for that
+  competition is available (all others are searched only on request), a filter sheet, Broadcasts, a Home row, the
   score and Other channels in the player, and — phone only — goal alerts and a live score card that
   work with the app closed (core's `MatchAlertHost.backgroundAllowed`).
 - **Movies & Series** — two tabs with search, sort, Grid | List and **pinch to resize** the
@@ -226,6 +233,8 @@ top. Predictive back is on.
   favourite, download, season chips and episode progress; episode pictures fall back from TMDB's still to the
   provider's own picture of the episode, then the show's backdrop. The page's title drops a leading provider
   tag such as "|MULTI|".
+  OwnTV asks TMDB directly for details. If the network cannot reach TMDB, OwnTV uses its relay.
+  Only relay requests count towards the daily allowance. Users can still supply their own key or server.
 - **Guide** — **three shapes the user picks between and the app remembers**: *On now* (the portrait
   default), *Grid* (the landscape and tablet default) and *Timeline*. A phone loads one day, one row
   at a time as the row appears; the television's whole-lineup window would be thousands of rows to
@@ -270,6 +279,8 @@ catch-up channels. Mobile-specific shapes:
   or `.mp4`, separate picture and sound are put into one file, and on a FAT32 drive a long recording
   continues in a second entry, **Title (2)**. A record-every-showing timer follows its programme when the
   guide moves it. One cut short by full storage is kept, plays, and says why it is short. Sound that cannot be put together, like scrambling, is refused with a reason.
+  The recording’s menu shows the programme’s description, category, episode,
+  year, rating and length when available.
 - **Multiview** — up to four tiles, drawn through a **TextureView** rather than a SurfaceView,
   because a device has very few hardware video planes and a second SurfaceView gets audio and no
   picture. Landscape puts two per row; portrait stacks them.

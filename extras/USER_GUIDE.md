@@ -141,7 +141,9 @@ it to unlock. Back only shows it too. The volume keys and the next-episode card 
   Sports → My teams**: the next match (Match page, Remind me), the last five, the table place (tap it
   for the table), then **Fixtures · Results** by month, cups included, with W / D / L.
 - **A match** — the league name at the top opens that league in Leagues; score, venue, and the tabs **Watch live · Timeline · Stats · Line-ups · Table · Form ·
-  Broadcasts**. In **Watch live**, **Find channels** lists the channels in your guide that show it, from
+  Broadcasts**. In **Watch live**, if the last channel you watched for this competition is still
+  available, **Watch on &lt;channel&gt;** appears before **Find channels**.
+  **Find channels** lists the channels in your guide that show it, from
   30 minutes before kick-off, then the channels that usually show the competition — named after it by
   any name it goes by ("Sky Sport F1", "EPL 3", "DAZN LaLiga"), never a look-alike such as Formula E.
   **Filter channels** narrows them by language, country, picture and playlist; **Show "likely"
@@ -521,8 +523,10 @@ TMDB details · Trailer · Check TheIntroDB · Play in another app.
 Posters, plots, cast and trailers. **Metadata source** picks provider-only, provider + TMDB, or TMDB
 only; **Language** sets the language of plots and artwork, separately from the app's own language.
 
-**Your own key** removes the shared allowance — the page shows what is left of it and has a **Test
-connection** so you can prove a key or a self-hosted server works.
+OwnTV asks TMDB directly. If your network can’t reach TMDB, OwnTV uses its relay.
+Only requests through the relay count towards your daily allowance.
+
+You can still use your own key or server. Tap **Test connection** to check it.
 
 ---
 
@@ -648,6 +652,9 @@ covers online** in **Settings → Content & metadata**.
 ### Downloads
 
 **Where:** More → **Downloads**
+Open a recording’s menu to see the programme’s description, category, episode,
+year, rating and length when available.
+
 Three tabs — **Recordings** (opens first), **Movies**, **Series** — with a free-space bar, a
 measured transfer rate, and pause · resume · retry · delete per item. Downloads keep running when you
 leave the app. A download adds connections, up to eight, while each makes it faster, never more than
@@ -675,6 +682,9 @@ refuses to start a stream on mobile data.
 ---
 
 ## 🎛️ The player
+
+mpv lists teletext subtitles by language, one entry per language. **SDH** marks subtitles for the
+hard of hearing. ExoPlayer can’t show teletext subtitles. Switch the channel to mpv to see them.
 
 Every gesture above also has a button on the control bar:
 
@@ -864,6 +874,10 @@ Reorder or hide Home rows — including **Favourite movies** and **Favourite ser
 film or show — switch channel rows between cards and *On now*, and choose whether Now
 Trending is the detailed hero or a plain poster row.
 
+**Popular**, **Top rated** and **New in cinemas and on TV** show only films and series from your
+playlists. They’re off until you switch them on in **Settings → Layout → Home screen** and update only when OwnTV
+can reach TMDB directly.
+
 ---
 
 ## ⚙️ Settings worth knowing
@@ -951,5 +965,5 @@ needs only the backup password. A locked profile stays locked after a restore.
 - **Swipe down** in the player keeps the stream; **Back** stops it. That is the whole difference.
 - Turn the phone **sideways** on a channel screen to go full screen without reaching for a button.
 - **Pin your own Quick toggles** — long-press any switch in Settings.
-- A **free personal TMDB key** removes the shared metadata limit.
+- Use **Test connection** to check your own TMDB key or server.
 - If you also use the television, **Local sync** saves setting everything up twice.
