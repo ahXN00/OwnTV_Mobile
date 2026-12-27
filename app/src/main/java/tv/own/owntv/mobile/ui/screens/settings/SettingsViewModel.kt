@@ -38,6 +38,7 @@ import tv.own.owntv.core.metadata.TmdbRoutes
 import tv.own.owntv.core.metadata.MetadataConfig
 import tv.own.owntv.core.metadata.MetadataProvider
 import tv.own.owntv.core.metadata.profileAllowsAdultMetadata
+import tv.own.owntv.core.model.HomeRow
 import tv.own.owntv.core.model.MediaType
 import tv.own.owntv.core.model.SourceType
 import tv.own.owntv.core.parser.XtreamClient
@@ -108,6 +109,17 @@ class SettingsViewModel(
     /** Run a setter on a scope that survives the row being scrolled off the screen. */
     fun edit(block: suspend SettingsRepository.() -> Unit) {
         viewModelScope.launch { settings.block() }
+    }
+
+    fun setHomeRowShown(profileId: Long, row: HomeRow, shown: Boolean) {
+        if (profileId < 0) return
+        viewModelScope.launch {
+            settings.updateHomeConfig(profileId) { it.copy(hidden = if (shown) it.hidden - row else it.hidden + row) }
+            // A TMDB row has nothing to show until its list was matched with the playlists once.
+            if (shown && row in HomeRow.tmdbLists) {
+                sourceDao.sourceIdsForProfile(profileId).forEach { catalogSync.enqueueTrendingRefresh(it) }
+            }
+        }
     }
 
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
