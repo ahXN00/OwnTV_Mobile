@@ -117,7 +117,7 @@ class SettingsViewModel(
             settings.updateHomeConfig(profileId) { it.copy(hidden = if (shown) it.hidden - row else it.hidden + row) }
             // A TMDB row has nothing to show until its list was matched with the playlists once.
             if (shown && row in HomeRow.tmdbLists) {
-                sourceDao.sourceIdsForProfile(profileId).forEach { catalogSync.enqueueTrendingRefresh(it) }
+                sourceDao.sourceIdsForProfile(profileId).forEach { catalogSync.enqueueTmdbLists(it) }
             }
         }
     }

@@ -417,7 +417,7 @@ class SportsViewModel(
             val found = watchReader.found(m) { SportsMemory.rememberedFor(c, it) }
             when {
                 found != null -> emit(ChannelSearch.Found(found))
-                !(av as Boolean) -> emit(ChannelSearch.NotSearched(watchReader.remembered(m) { SportsMemory.rememberedFor(c, it) }))
+                !(av as Boolean) -> emit(ChannelSearch.NotSearched(remembered(m, c)))
                 else -> {
                     emit(ChannelSearch.Searching)
                     emit(ChannelSearch.Found(watchReader.watchFor(listOf(m)) { SportsMemory.rememberedFor(c, it) }[m.key].orEmpty()))
@@ -530,6 +530,12 @@ class SportsViewModel(
         val keys = config.followedLeagues()
         return config.orderSports(SportsCatalog.sports.filter { s -> keys.any { SportsCatalog.league(it)?.sport == s } })
     }
+
+    /** The channel used last for this competition, unless the profile's own strict filter leaves it out. */
+    private suspend fun remembered(match: Match, c: SportsConfig): ChannelEntity? =
+        watchReader.remembered(match, WatchFilter.from(c, Locale.getDefault().language, liveSources.value)) {
+            SportsMemory.rememberedFor(c, it)
+        }
 
     /** [match]'s channels if Find channels already ran for it (the hub's Remind me uses one); never searches. */
     suspend fun channelsFound(match: Match): List<WatchOption> {
