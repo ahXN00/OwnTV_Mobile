@@ -29,13 +29,18 @@ plugins {
     alias(libs.plugins.baselineprofile)
 }
 
+// Kotlin 2.5 reports every unused runCatching result; here dropping it is always meant.
+kotlin {
+    compilerOptions { freeCompilerArgs.add("-Xreturn-value-checker=disable") }
+}
+
 android {
     // Distinct from the TV app's tv.own.owntv, so both install side by side on one device and each
     // keeps its own data. This value can never change after the first release — the launcher label
     // and icon can.
     namespace = "tv.own.owntv.mobile"
     compileSdk {
-        version = release(37)
+        version = release(37) { minorApiLevel = 1 }
     }
 
     // Signing credentials AND local-only build switches, kept in a standalone properties file OUTSIDE
