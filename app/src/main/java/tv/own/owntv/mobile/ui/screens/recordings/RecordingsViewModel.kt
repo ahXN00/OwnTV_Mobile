@@ -63,10 +63,12 @@ class RecordingsViewModel(
     }
 
     /** Remote exports keep the server original. Local files move only after a lasting grant. */
-    fun export(recording: RecordingEntity, target: android.net.Uri) {
-        val path = recording.filePath ?: return
-        val source = MediaTarget.of(context, path)
+    fun export(recordingId: Long, target: android.net.Uri) {
         viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            val profile = settings.activeProfileId.first()
+            val recording = recordings.observe(profile).first().firstOrNull { it.id == recordingId } ?: return@launch
+            val path = recording.filePath ?: return@launch
+            val source = MediaTarget.of(context, path)
             val copied = runCatching {
                 context.contentResolver.openOutputStream(target)?.use { out ->
                     if (source != null) source.openInput().use { it.copyTo(out) }
