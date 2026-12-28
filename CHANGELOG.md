@@ -24,6 +24,8 @@
 - **A channel's programmes open from the channel list in the player** `c4f63b90`
 - **Playlists can be moved up and down** `04534154` `ahXN00/OwnTV_Core@31f86fe9`
 - **A category of your own can follow whole provider folders** `4d9f8f0f` `ahXN00/OwnTV_Core@31f86fe9`
+- **Go back to the previous version, and a way out when OwnTV does not start** `7e680b87` `ahXN00/OwnTV_Core@b743a4d8`
+- **Popular, top rated and new titles are on Home by default** `ahXN00/OwnTV_Core@27d23f8e`
 
 ### 🐛 Fixes
 - **A swipe seeks at most three minutes and leaves the screen edges to Android** `611d91c2`
@@ -84,6 +86,16 @@
 - **A rewind after a break in the stream shows how far behind live it really is** `ahXN00/OwnTV_Core@09f657b5`
 - **A recording to a Windows share survives a short loss of the network** `ahXN00/OwnTV_Core@da282dd9`
 - **Long menus of playlists and own categories scroll in landscape** `d2d43a4f`
+- **The guide's timeline follows the day, the category and the time offset** `d94b1c62`
+- **Downloads and server folders say what really happened** `93e6670e` `ahXN00/OwnTV_Core@5a736c62`
+- **Downloaded subtitles stay with their own film or episode** `81f927bb` `ahXN00/OwnTV_Core@257b930f`
+- **Reminders, catch-up times and long lists behave on small screens** `45445df6` `ahXN00/OwnTV_Core@9303c560`
+- **Two recordings of one name keep their files in order on every system** `ahXN00/OwnTV_Core@4c65155d`
+- **A guide that never writes its closing tag is loaded once, not twice** `ahXN00/OwnTV_Core@44792322`
+- **A recording or downloaded episode opens in the player chosen for its section** `ahXN00/OwnTV_Core@f31b19c6`
+- **A restore never gives data to the wrong profile, guide or subtitle** `ahXN00/OwnTV_Core@5063ded9`
+- **Leaving a screen stops its download at once** `ahXN00/OwnTV_Core@fa2b46dc`
+- **"New in cinemas and on TV" no longer repeats the titles of Popular** `ahXN00/OwnTV_Core@d2980079`
 
 **Closed:** issues #88, #89
 
