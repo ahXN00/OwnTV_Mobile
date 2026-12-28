@@ -888,7 +888,7 @@ film or show — switch channel rows between cards and *On now*, and choose whet
 Trending is the detailed hero or a plain poster row.
 
 **Popular**, **Top rated** and **New in cinemas and on TV** show only films and series from your
-playlists. They’re off until you switch them on in **Settings → Layout → Home screen** and update only when OwnTV
+playlists. Switch any of them off in **Settings → Layout → Home screen**. They update only when OwnTV
 can reach TMDB directly.
 
 ---

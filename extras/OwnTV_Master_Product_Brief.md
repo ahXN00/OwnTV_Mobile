@@ -226,7 +226,7 @@ top. Predictive back is on.
 - **Home** — a snapping full-width hero rail, **Now Trending** as either the detailed hero or a plain
   poster row, continue-watching rows, favourite movie and series rows, and favourite/recent channel rails in **Cards** or **On now**.
   **Popular**, **Top rated** and **New in cinemas and on TV** show only films and series from the user’s
-  playlists. They default to off in **Settings → Layout → Home screen** and update only when OwnTV
+  playlists. They are on by default (**Settings → Layout → Home screen**) and update only when OwnTV
   can reach TMDB directly.
   Anything part-watched started from here obeys core's **Resume playback** mode — Always, Ask or
   Never — through one shared gate, so the six routes into a saved position cannot disagree.
