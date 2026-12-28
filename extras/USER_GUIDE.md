@@ -966,6 +966,8 @@ needs only the backup password. A locked profile stays locked after a restore.
 | Downloads won't start | Settings → App — **Download over Wi-Fi only** may be on |
 | It plays on the phone instead of the TV you cast to | The receiver cannot play that stream: raw MPEG-TS without an HLS version, a protected channel, or a file on the phone |
 | Update won't install | Android asks you to allow installs from OwnTV the first time |
+| A new version causes trouble | **Settings → App → Go back to the previous version**. Playlists, favorites, history and settings stay, also what you changed since the update. One version back, not further |
+| "OwnTV does not start" | OwnTV closed three times in a row while starting. **Go back** installs the version before, with your data; **Try again** starts this one once more |
 
 **Still stuck?** More → **Error log** exports a report. Bring it to
 [t.me/owntvplayer](https://t.me/owntvplayer).

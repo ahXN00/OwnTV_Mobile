@@ -55,6 +55,12 @@ Stalker/Ministra portal.
 sideloaded, so nothing else can tell a user a new version exists. If the app ever ships on Google
 Play, that permission and the two update rows in Settings come out together.
 
+**Go back one version** — Settings → App, and the "OwnTV does not start" screen (shown after three
+failed starts in a row), install the version before this one over it. Every release carries that
+version again as a file of its own with a higher internal number, so Android accepts it. An update that
+changes the database keeps a copy of the old one for 30 days; going back puts it in place and then adds
+what changed since. Nothing is uninstalled and no user data is lost.
+
 ---
 
 ## 2. Playback
@@ -393,9 +399,9 @@ eye and to nothing else, so selection is announced.
 
 | Area | Choice |
 |---|---|
-| Language | Kotlin 2.4.20 |
-| Build | AGP 9.4.0 / Gradle 9.8.2, JDK 25 |
-| UI | Jetpack Compose, Material 3, Compose BOM 2026.09.00, adaptive layouts |
+| Language | Kotlin 2.5.0 |
+| Build | AGP 9.5.3 / Gradle 9.9.4, JDK 25 |
+| UI | Jetpack Compose, Material 3, Compose BOM 2026.12.00, adaptive layouts |
 | Engine | `tv.own.owntv:core` + `:player-core` — Room, sync, EPG, backup, libmpv and Media3 |
 | Media | Media3 1.11.1 (the subtitle view only; the player itself is core's) |
 | DI | Koin 4.2.2 |

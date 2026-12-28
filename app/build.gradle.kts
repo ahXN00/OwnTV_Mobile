@@ -50,10 +50,11 @@ android {
         applicationId = "tv.own.owntv.mobile"
         minSdk = 26
         targetSdk = 36
-        // CI injects these from the git tag, exactly as in the TV app. The fallbacks are only used
-        // by local/debug builds and are pinned HIGH so a dev APK is always "newer" than a published
-        // release and installs straight over it.
-        versionCode = (System.getenv("VERSION_CODE") ?: "99999").toInt()
+        // CI injects both from the git tag (see .github/workflows/android.yml): 5.3.0 is 503000, and the
+        // last digit is for the go-back build of the release before (503005). The fallbacks are only for
+        // local builds and are pinned HIGH, so one installs straight over any published release and the
+        // in-app updater never offers it an update.
+        versionCode = (System.getenv("VERSION_CODE") ?: "9999999").toInt()
         versionName = System.getenv("VERSION_NAME") ?: "99.99.99"
 
         // The three switches core reads through CoreBuildInfo. Same resolution order as the TV app:
