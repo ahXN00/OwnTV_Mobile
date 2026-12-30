@@ -390,7 +390,7 @@ fun SportsLeaguesPage(vm: SportsSettingsViewModel = koinViewModel()) {
 fun SportsAddLeaguePage(vm: SportsSettingsViewModel = koinViewModel()) {
     val c by vm.config.collectAsStateWithLifecycle()
     var query by rememberSaveable { mutableStateOf("") }
-    val page = remember(vm) { vm.LeagueSearchPage() }
+    val page = remember(vm) { vm.leagueSearch() }
     val term = query.trim()
     var found by remember(page, term) { mutableStateOf<LeagueSearch?>(null) }
     LaunchedEffect(page, term) {
