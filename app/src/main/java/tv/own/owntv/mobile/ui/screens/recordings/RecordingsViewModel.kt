@@ -132,7 +132,7 @@ class RecordingsViewModel(
         viewModelScope.launch {
             val category = channelCategory(recording.channelId)
             if (customize.sealsItem(settings.activeProfileId.first(), category)) return@launch
-            _playing.value = vodTuner.playRecording(path, recording.title, recording.channelIconUrl, (category as? ItemCategory.Found)?.id)
+            _playing.value = vodTuner.playRecording(path, recording.title, recording.channelIconUrl, (category as? ItemCategory.Found)?.id, recording.ranMs)
         }
     }
 

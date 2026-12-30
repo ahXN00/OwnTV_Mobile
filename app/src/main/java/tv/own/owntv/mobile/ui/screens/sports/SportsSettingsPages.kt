@@ -397,6 +397,8 @@ fun SportsAddLeaguePage(vm: SportsSettingsViewModel = koinViewModel()) {
         if (term.length >= 2) found = page.search(term)
     }
     val result = found
+    // An added league that is among the results is shown there only.
+    val others = c.addedLeagues.filter { own -> result?.leagues?.none { it.key == own.key } != false }
     val message = when {
         term.length < 2 -> null
         result == null -> R.string.settings_loading
@@ -406,7 +408,7 @@ fun SportsAddLeaguePage(vm: SportsSettingsViewModel = koinViewModel()) {
     }
     @Composable
     fun LeagueRow(league: League) {
-        val on = league.key in c.leagues
+        val on = league.key in c.leagues || c.addedLeagues.any { it.key == league.key }
         val sport = sportLabel(league.sport)
         val status = when (page.checks[league.key]) {
             LeagueCheck.EMPTY -> stringResource(R.string.sports_add_league_empty, league.name)
@@ -429,9 +431,9 @@ fun SportsAddLeaguePage(vm: SportsSettingsViewModel = koinViewModel()) {
                 LeagueRow(league)
             }
         }
-        if (c.addedLeagues.isNotEmpty()) {
-            item { StageSectionHead(stringResource(R.string.sports_added_leagues), count = c.addedLeagues.size) }
-            c.addedLeagues.forEach { league ->
+        if (others.isNotEmpty()) {
+            item { StageSectionHead(stringResource(R.string.sports_added_leagues), count = others.size) }
+            others.forEach { league ->
                 item(key = "added-" + league.key) {
                     LeagueRow(league)
                 }
