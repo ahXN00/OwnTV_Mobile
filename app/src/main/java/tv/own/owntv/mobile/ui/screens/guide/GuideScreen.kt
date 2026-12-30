@@ -763,6 +763,7 @@ private fun GuideTopBlock(
                 }
                 if (vm.canRecord(channel, programme) || recording != null) {
                     StageButton(
+                        enabled = recording?.status != RecordingStatus.COMPLETED,
                         onClick = {
                             when (recording?.status) {
                                 RecordingStatus.RECORDING -> vm.stopRecording(recording)
@@ -808,6 +809,7 @@ private fun ReminderButton(set: Boolean, onClick: () -> Unit) {
 
 /** Record, or what stops or cancels the recording already there — "Record from catch-up" once it has aired. */
 private fun recordLabel(status: RecordingStatus?, programme: EpgProgrammeEntity, nowMs: Long): Int = when (status) {
+    RecordingStatus.COMPLETED -> R.string.recording_group_completed
     RecordingStatus.RECORDING -> R.string.recording_stop
     RecordingStatus.SCHEDULED -> R.string.common_cancel
     else -> if (programme.stopMs <= nowMs) R.string.recording_from_archive else R.string.recording_record
@@ -1037,6 +1039,7 @@ internal fun ProgrammeSheet(
                     StageGroupLabel(stringResource(R.string.content_menu_group_record).uppercase(locale))
                     StageMenuItem(
                         stringResource(recordLabel(recording?.status, programme, nowMs)),
+                        enabled = recording?.status != RecordingStatus.COMPLETED,
                         onClick = {
                             when (recording?.status) {
                                 RecordingStatus.RECORDING -> vm.stopRecording(recording)
