@@ -144,7 +144,7 @@ Scan to join from your phone:
 - **Settings in twelve groups** with a search box that finds any setting by name, **Quick** for the
   rows you pin, and **Customize** for renaming, hiding, reordering and regrouping everything in your
   library.
-- **26 languages**, right-to-left layouts included.
+- **29 languages**, right-to-left layouts included.
 
 ---
 
@@ -276,7 +276,7 @@ If your language is already available, contribute interface translations across 
 
 <img src="extras/partner-logos/Weblate_logo.svg" alt="Weblate" width="200">
 
-OwnTV speaks 26 languages because people translate it on
+OwnTV speaks 29 languages because people translate it on
 [**Weblate**](https://weblate.org/), which hosts the project free of charge for libre software.
 Thank you to Weblate and to every translator who has given the app their language.
 
