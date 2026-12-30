@@ -236,7 +236,7 @@ top. Predictive back is on.
   screen — the television's preview. A channel on Home, in Favourites or History plays full screen;
   one from Search opens in Live TV's preview.
 - **Sports** — the television's Sports section as built: Scores · Calendar · Leagues tabs sharing one set
-  of sport and league buttons, team pages, ESPN scores for followed leagues, match
+  of sport and league buttons, team pages, leagues added by name from ESPN (**Add league**), ESPN scores for followed leagues, match
   pages with **Watch on &lt;channel&gt;** before **Find channels** when the last channel used for that
   competition is available (all others are searched only on request), a filter sheet, Broadcasts, a Home row, the
   score and Other channels in the player, and — phone only — goal alerts and a live score card that

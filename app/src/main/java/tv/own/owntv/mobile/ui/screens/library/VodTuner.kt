@@ -550,7 +550,7 @@ class VodTuner(
      *   source, and a file on disk seeks, pauses and ends — treating it as live would take away the
      *   scrub bar on the one recording a user most wants to skip through.
      */
-    suspend fun playRecording(filePath: String, title: String, posterUrl: String?, categoryId: Long? = null): Boolean {
+    suspend fun playRecording(filePath: String, title: String, posterUrl: String?, categoryId: Long? = null, ranMs: Long? = null): Boolean {
         val pid = currentProfileId() ?: return false
         if (!tv.own.owntv.core.download.RemoteFileRelay.isRemote(filePath) && settings.externalPlayerFor(MediaType.LIVE).first()) {
             externalPlayerLauncher.launch(filePath, title)
@@ -561,7 +561,7 @@ class VodTuner(
         // A file on this phone is not reachable from a receiver, so starting one ends the cast rather
         // than leaving the television on whatever was playing before.
         cast.release(this)
-        player.play(url = filePath, title = title, isLive = false)
+        player.play(url = filePath, title = title, isLive = false, recordedLengthMs = ranMs)
         player.exitAudioOnly()
         session.attach(engine)
         PlaybackService.start(context)

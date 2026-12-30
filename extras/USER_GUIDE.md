@@ -144,7 +144,8 @@ it to unlock. Back only shows it too. The volume keys and the next-episode card 
   Broadcasts**. In **Watch live**, if the last channel you watched for this competition is still
   available, **Watch on &lt;channel&gt;** appears before **Find channels**.
   **Find channels** lists the channels in your guide that show it, from
-  30 minutes before kick-off, then the channels that usually show the competition — named after it by
+  30 minutes before kick-off (**Settings → App → Sports → Find channels before kick-off** makes it earlier, up
+  to a day), then the channels that usually show the competition — named after it by
   any name it goes by ("Sky Sport F1", "EPL 3", "DAZN LaLiga"), never a look-alike such as Formula E.
   **Filter channels** narrows them by language, country, picture and playlist; **Show "likely"
   channels** turns those usual channels on or off; **Strict filtering** hides the rest, and **Remember
@@ -154,6 +155,9 @@ it to unlock. Back only shows it too. The volume keys and the next-episode card 
 - **Live score card** on a match keeps its score in your notifications until full time.
 - **In the player** — the score shows under the channel name while the controls are up, and
   **Other channels** switches to another channel showing the same match.
+- **Add a league** — **Settings → App → Sports → Add league**: type a name ("EPL", "Eredivisie") and choose a
+  result. When ESPN has matches or a table for it, it works like a built-in league. Leagues you added are
+  listed under **Added leagues**; the switch there removes one again.
 - **Your own order** — in Sports and leagues, **long-press** a sport or a switched-on league →
   **Move**, then the arrows and **Save**. The Sports page and the Home row follow it.
 - **Settings → App → Sports** — auto rebuild, **Calendar refresh** (how often saved months of this
