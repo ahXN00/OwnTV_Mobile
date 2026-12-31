@@ -63,7 +63,7 @@ internal fun DownloadDestinationDialogs(destination: DownloadDestination = koinI
                 icon = MobileIcons.Close)
         }
         // One sheet for every other step, so moving between them changes its content in place.
-        else -> MobileBottomSheet(onDismissRequest = destination::back) {
+        else -> MobileBottomSheet(onDismissRequest = destination::backFromSheet) {
             when (current) {
                 Step.Choose -> ChooseStep(destination)
                 Step.Manage -> ManageStep(destination)
@@ -184,7 +184,7 @@ private fun ColumnScope.BrowseStep(destination: DownloadDestination, step: Step.
         style = StageButtonStyle.PRIMARY, modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp))
     // Weighted, so the buttons under it keep their room on a phone on its side.
     SheetScroll(Modifier.weight(1f, fill = false)) {
-        if (step.path.isNotEmpty()) StageMenuItem(stringResource(R.string.setup_from_current_folder), destination::back, icon = MobileIcons.ArrowBack)
+        if (step.path.isNotEmpty()) StageMenuItem(stringResource(R.string.setup_from_current_folder), destination::backFromSheet, icon = MobileIcons.ArrowBack)
         step.folders.forEach { folder ->
             StageMenuItem(folder, { if (!busy) destination.open(folder) }, icon = MobileIcons.Folder, chevron = true)
         }
@@ -196,7 +196,7 @@ private fun ColumnScope.BrowseStep(destination: DownloadDestination, step: Step.
     }
     Message(destination)
     Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        StageButton(onClick = destination::back, text = stringResource(R.string.common_back), modifier = Modifier.weight(1f))
+        StageButton(onClick = destination::backFromSheet, text = stringResource(R.string.common_back), modifier = Modifier.weight(1f))
         StageButton(
             onClick = { if (naming) { destination.createFolder(folderName); naming = false } else naming = true },
             text = stringResource(if (naming) R.string.common_create else R.string.setup_new_folder),
@@ -228,3 +228,11 @@ private fun Message(destination: DownloadDestination) {
 
 /** Stands for a saved password the form does not show. */
 private const val SAVED_PASSWORD = "••••••••"
+
+private fun DownloadDestination.backFromSheet() {
+    // Going up from a nested folder starts another request, which is ignored while busy.
+    if (cancelOnBack(step.value, busy.value)) close() else back()
+}
+
+internal fun cancelOnBack(step: Step?, busy: Boolean) =
+    busy && step is Step.Browse && step.path.isNotEmpty()
