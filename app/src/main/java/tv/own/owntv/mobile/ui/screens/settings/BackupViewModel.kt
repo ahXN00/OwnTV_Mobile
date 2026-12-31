@@ -183,7 +183,6 @@ class BackupViewModel(
     /** Writes the backup into the cache, then into [target]; the cached copy never survives the call. */
     fun export(
         target: Uri,
-        name: String,
         sections: Set<BackupManager.Section>,
         profileIds: Set<Long>,
         password: String?,
@@ -196,7 +195,7 @@ class BackupViewModel(
                 .mapCatching { path -> copyOut(File(path), target) }
             staged.deleteRecursively()
             outcome = result.fold(
-                onSuccess = { Outcome.Exported(name, passwordsOmitted = password.isNullOrBlank()) },
+                onSuccess = { savedName -> Outcome.Exported(savedName, passwordsOmitted = password.isNullOrBlank()) },
                 onFailure = { Outcome.Failed(R.string.settings_backup_export_error) },
             )
             busy = false
@@ -286,6 +285,12 @@ class BackupViewModel(
         context.contentResolver.openOutputStream(target)?.use { output ->
             source.inputStream().use { input -> input.copyTo(output) }
         } ?: error("backup target unavailable")
+        // The picker can rename the file when a name is already taken.
+        val displayName = runCatching {
+            context.contentResolver.query(target, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)
+                ?.use { if (it.moveToFirst()) it.getString(0) else null }
+        }.getOrNull()
+        savedBackupName(displayName, target.lastPathSegment) ?: target.toString()
     }
 
     private companion object {
@@ -297,3 +302,6 @@ class BackupViewModel(
         const val SHARE_DIR = "backup-share"
     }
 }
+
+internal fun savedBackupName(displayName: String?, segment: String?): String? =
+    displayName?.takeIf { it.isNotBlank() } ?: segment?.substringAfterLast('/')?.takeIf { it.isNotBlank() }
