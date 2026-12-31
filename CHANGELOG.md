@@ -29,6 +29,7 @@
 - **Settings: add a league from ESPN, and choose how early Find channels works** `938421aa` `ahXN00/OwnTV_Core@ad839e74`
 - **Hebrew is a shipped language** `ahXN00/OwnTV_Core@e1af7725`
 - **The exported error log says why the app was closed** `ahXN00/OwnTV_Core@a341ba2b`
+- **Now Trending and the other TMDB rows load fresh when TMDB is asked directly** `ahXN00/OwnTV_Core@378ae190`
 
 ### 🐛 Fixes
 - **A swipe seeks at most three minutes and leaves the screen edges to Android** `611d91c2`
@@ -108,6 +109,22 @@
 - **A channel blocked by a recording says so instead of "Couldn't play this channel"** `ahXN00/OwnTV_Core@e7f845ea`
 - **Auto-match asks first when two channel names differ by a word** `ahXN00/OwnTV_Core@e4cbee41`
 - **A Stalker portal whose redirect lacks its last slash connects** `ahXN00/OwnTV_Core@c9fbeb7c`
+- **Reminders come at the exact time while OwnTV is open** `e234edb1`
+- **The player shows the programme of the replay, and an empty player closes itself** `66824b81`
+- **Back works at once in "Download to" while a server does not answer** `899673d8`
+- **Files shows a loading sign while a server is asked** `91844212`
+- **Backup names the file it really saved, and says when a profile was left out** `aa41e3ea` `ahXN00/OwnTV_Core@af900a18`
+- **Deleting the open category of your own shows all channels, movies or series again** `e7462221` `ahXN00/OwnTV_Core@fdbd539f`
+- **Settings name TheIntroDB's own key, and the number of languages the list has** `822e9720`
+- **Rewind goes on smoothly across a piece the provider left out** `ahXN00/OwnTV_Core@6c1769e9`
+- **Sport on your channels now leaves out talk shows and entries without a title** `ahXN00/OwnTV_Core@595ba324`
+- **New in cinemas and on TV refreshes again when many titles match** `ahXN00/OwnTV_Core@8016d72c`
+- **A guide row keeps its next programmes when the provider does not answer** `ahXN00/OwnTV_Core@8a0ec3a9`
+- **Retrying a recording keeps the picture and sound it already has** `ahXN00/OwnTV_Core@af2bb833`
+- **A series timer takes over a changed title and description** `ahXN00/OwnTV_Core@224a50cc`
+- **Multiview gives a tile's connection back before it asks for a new one** `ahXN00/OwnTV_Core@aed0fb2e`
+- **Going back survives a power cut between its two file renames** `ahXN00/OwnTV_Core@ff5f2618`
+- **The Kurdish translation is complete** `ahXN00/OwnTV_Core@44646de6`
 
 **Closed:** issues #88, #89 · PRs #91
 

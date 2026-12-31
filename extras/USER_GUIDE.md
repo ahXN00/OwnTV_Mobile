@@ -118,7 +118,7 @@ it to unlock. Back only shows it too. The volume keys and the next-episode card 
   buttons filter all three: sports (and ★ My teams), then that sport's leagues; the choice stays when
   you switch tab. **⟳** at the end rebuilds the sports data (the status pill says **Rebuilding
   sports…**). Opening Sports from the bottom bar starts on Scores.
-- **Scores** — **Live now**, **Sport on your channels** (from your guide) and **Starting soon**.
+- **Scores** — **Live now**, **Sport on your channels** (from your guide, without talk shows) and **Starting soon**.
   Tables show each sport's own columns (OTL for hockey, PCT and GB for basketball and baseball), and
   outside football the tabs read **Standings** and **Games**. College teams are found in **My teams**,
   labelled with their league.
@@ -433,7 +433,7 @@ one, or returns to live when it has almost caught up.
 Off by default. While you watch a channel full screen, OwnTV saves it on this phone and plays it
 from that copy, so it still looks live — and you can **pause**, rewind and go forward on channels
 whose provider keeps no archive. Pause, the rewind button, forward (once you are behind), the bar and **Go live** work as on a catch-up channel. A dark stretch on the bar is a moment the connection
-dropped; playback jumps over it. If your internet drops, saving waits and carries on when it is back; the channel picks up by itself.
+dropped or the provider left a piece out; playback goes straight on behind it, without a frozen picture. If your internet drops, saving waits and carries on when it is back; the channel picks up by itself.
 Without it, a live channel paused for more than a minute — by you, a headphone unplug or the screen
 going off — goes back to the live edge when you press Play; a shorter pause carries on where it was.
 
@@ -952,7 +952,8 @@ replaced by `***`; after a restore, enter the full address again where you see i
 **Merge into it** (keep what it has, add the backup's), **Replace it** (clear its data here for the
 parts being restored, then restore) or **Keep both** (the backup's comes in as "<name> (restored)").
 Merging into or replacing a locked profile other than the one in use asks its PIN; everything else
-needs only the backup password. A locked profile stays locked after a restore.
+needs only the backup password. A locked profile stays locked after a restore. When you restore only a part, such as
+favorites, and this device has no profile of that name, OwnTV says that the profile was left out.
 
 ---
 
