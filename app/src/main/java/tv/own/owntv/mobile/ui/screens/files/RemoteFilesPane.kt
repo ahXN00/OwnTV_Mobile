@@ -242,6 +242,9 @@ internal fun RemoteFilesPane(
             )
         }
         when {
+            root != null && contents == null -> androidx.compose.material3.CircularProgressIndicator(
+                modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 24.dp),
+            )
             contents?.isFailure == true -> {
                 FilesNote(stringResource(R.string.files_folder_unavailable))
                 StageButton(onClick = { refresh++ }, text = stringResource(R.string.common_retry), modifier = Modifier.padding(start = 14.dp, top = 10.dp))
