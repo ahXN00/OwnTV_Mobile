@@ -7,6 +7,7 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -14,6 +15,9 @@ import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.core.app.NotificationManagerCompat
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
@@ -22,7 +26,10 @@ import kotlinx.coroutines.launch
 import tv.own.owntv.core.database.entity.ReminderEntity
 import tv.own.owntv.core.customize.CustomizationStore
 import tv.own.owntv.core.database.dao.ChannelDao
+import tv.own.owntv.core.database.dao.ReminderDao
+import tv.own.owntv.core.reminder.ReminderAlarmReceiver
 import tv.own.owntv.core.reminder.ReminderManager
+import tv.own.owntv.core.reminder.ReminderSchedule
 import tv.own.owntv.core.settings.SettingsRepository
 import tv.own.owntv.mobile.R
 import java.text.DateFormat
@@ -57,15 +64,32 @@ object ReminderNotifier {
         app: Application,
         scope: CoroutineScope,
         reminders: ReminderManager,
+        reminderDao: ReminderDao,
         settings: SettingsRepository,
         customize: CustomizationStore,
         channels: ChannelDao,
     ) {
         suspend fun sealed(r: ReminderEntity) = customize.sealsCategory(r.profileId, channels.getById(r.channelId)?.categoryId)
         app.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
-            override fun onActivityStarted(activity: Activity) { started++ }
+            private var timer: Job? = null
+
+            override fun onActivityStarted(activity: Activity) {
+                if (started++ != 0) return
+                timer = scope.launch {
+                    reminderDao.observeAll().collectLatest { rows ->
+                        for (at in reminderTimes(rows, System.currentTimeMillis())) {
+                            delay(at - System.currentTimeMillis())
+                            // Both clocks wake the same StateFlow, so an unchanged queue emits only once.
+                            app.sendBroadcast(Intent(app, ReminderAlarmReceiver::class.java).apply {
+                                action = ReminderAlarmReceiver.ACTION_REMINDER_DUE
+                            })
+                        }
+                    }
+                }
+            }
             override fun onActivityStopped(activity: Activity) {
                 started = (started - 1).coerceAtLeast(0)
+                if (started == 0) timer?.cancel()
                 // Left with a prompt unanswered: what is still due goes to the notification shade.
                 if (started == 0) scope.launch {
                     reminders.due.value.filter { it.id !in notified }.forEach { r ->
@@ -138,3 +162,6 @@ object ReminderNotifier {
         return true
     }
 }
+
+internal fun reminderTimes(rows: List<ReminderEntity>, now: Long): List<Long> =
+    rows.mapNotNull { ReminderSchedule.wakeAtFor(it, now) }.distinct().sorted()
