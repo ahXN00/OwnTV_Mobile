@@ -564,7 +564,7 @@ private fun contentSections(vm: SettingsViewModel): List<SettingSection> {
                 pageItem(
                     "tab_THEINTRODB", MobileIcons.Info, stringResource(R.string.settings_theintrodb),
                     stringResource(R.string.settings_theintrodb_root_description),
-                    if (introKey.isBlank()) stringResource(R.string.settings_shared) else stringResource(R.string.settings_tier_key),
+                    if (introKey.isBlank()) stringResource(R.string.settings_shared) else stringResource(R.string.settings_theintrodb_api_key),
                     SettingsLeaf.THEINTRODB.route,
                 ),
                 switchItem("online_lyrics", MobileIcons.MusicNote, stringResource(R.string.audio_online_lyrics), null, onlineLyrics) {
