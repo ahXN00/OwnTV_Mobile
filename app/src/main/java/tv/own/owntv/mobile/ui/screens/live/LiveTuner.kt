@@ -506,7 +506,10 @@ class LiveTuner(
             .stateIn(scope, SharingStarted.WhileSubscribed(5_000), null)
 
     private val _nowNext = MutableStateFlow<EpgNowNext?>(null)
-    val nowNext: StateFlow<EpgNowNext?> = _nowNext
+    // Recordings still need the broadcast guide while the player shows an archive.
+    private val lastCatchup = MutableStateFlow<EpgProgrammeEntity?>(null)
+    val nowNext: StateFlow<EpgNowNext?> = combine(_nowNext, lastCatchup) { live, replay -> playingGuide(live, replay) }
+        .stateIn(scope, SharingStarted.Eagerly, null)
 
     /** The channel [nowNext] was read for, as stored (not renamed), so the minute re-read asks the same. */
     private var nowNextChannel: ChannelEntity? = null
@@ -607,10 +610,6 @@ class LiveTuner(
 
     private var loadedId: Long? = null
 
-    /** The programme a replay is showing, so ending a cast can start the same one again rather than
-     *  dropping the user at the live edge. Null whenever a replay is not what is playing. */
-    private var lastCatchup: EpgProgrammeEntity? = null
-
     init {
         // A rewind's piece of the archive is over: core opens the next one, or goes live close to now.
         player.onRewindEnded = { timeshift.onArchiveEnded() }
@@ -626,7 +625,7 @@ class LiveTuner(
      * [CatchupContinue.liveAfterStall]; anything else stays with the player's own recovery.
      */
     private fun liveAfterStall() {
-        val programmeStop = if (_replaying.value) lastCatchup?.stopMs else null
+        val programmeStop = if (_replaying.value) lastCatchup.value?.stopMs else null
         val rewound = timeshift.offsetSec.value != null
         if (programmeStop == null && !rewound) return
         val watching = if (rewound) timeshift.watchingWallMs.value else null
@@ -645,7 +644,7 @@ class LiveTuner(
     private fun continueAfterCatchup() {
         if (!_replaying.value) return
         val ch = _channel.value ?: return
-        val ended = lastCatchup ?: return
+        val ended = lastCatchup.value ?: return
         scope.launch {
             val next = epgReader.programmeAfter(
                 ch, ended.stopMs, custom.value, settings.epgOffsetMinutes.first(), ctx.value.sourceIds,
@@ -866,7 +865,7 @@ class LiveTuner(
 
         timeshift.clear() // a new channel is never still rewound into the old one's archive
         _replaying.value = false
-        lastCatchup = null
+        lastCatchup.value = null
         _channel.value = named
         _previewing.value = false
         previewChannel = null
@@ -1170,7 +1169,7 @@ class LiveTuner(
             previewChannel = null
             // isArchive: providers cut archive segments mid-GOP, and the engine needs to tolerate it.
             _replaying.value = true
-            lastCatchup = programme
+            lastCatchup.value = programme
             val reconnect = archiveUrls.reconnectFor(channel, programme)
             val handedOver = cast.offer(
                 this@LiveTuner,
@@ -1274,6 +1273,7 @@ class LiveTuner(
         if (casting()) return
         val ch = _channel.value?.takeIf { timeshift.canRewind(it) } ?: return
         _replaying.value = false
+        lastCatchup.value = null
         timeshift.beginAt(ch, offsetSec)
     }
 
@@ -1455,11 +1455,13 @@ class LiveTuner(
 
     /** Stop playing altogether — the mini player's swipe-down, and nothing else. */
     fun stop() {
+        closeMultiview?.invoke()
         timeshift.clear()
         loadedId = null
         _previewing.value = false
         previewChannel = null
-        lastCatchup = null
+        lastCatchup.value = null
+        _replaying.value = false
         startsSoundOnly.value = false
         _channel.value = null
         _nowNext.value = null
@@ -1513,7 +1515,7 @@ class LiveTuner(
         // A replay is a programme, not a channel, so coming back to the live edge would be the wrong
         // thing entirely — it is started again instead. From its beginning: the receiver's position
         // is not a place the archive URL can be re-entered at.
-        val replay = lastCatchup.takeIf { _replaying.value }
+        val replay = lastCatchup.value.takeIf { _replaying.value }
         if (replay != null) playCatchup(replay, channel) else live.launch { open(channel) }
     }
 
@@ -1548,3 +1550,9 @@ sealed interface DirectTune {
     data class Ambiguous(val count: Int) : DirectTune
     data object Failed : DirectTune
 }
+
+internal fun playingGuide(live: EpgNowNext?, replay: EpgProgrammeEntity?): EpgNowNext? =
+    if (replay == null) live else EpgNowNext(
+        now = tv.own.owntv.core.parser.XtEpgEntry(replay.title, replay.description, replay.startMs, replay.stopMs, replay.id),
+        next = null,
+    )

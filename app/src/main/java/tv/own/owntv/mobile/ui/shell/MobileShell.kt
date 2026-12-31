@@ -240,6 +240,13 @@ fun MobileShell(
     // app decides for them — see [LocalMiniRequested].
     val miniRequested = remember { mutableStateOf(false) }
     val nothingPlaying = channel == null && film == null
+    val waiting by tuner.waitingForEngine.collectAsStateWithLifecycle()
+    LaunchedEffect(currentRoute, nothingPlaying, waiting) {
+        // A refusal can arrive before navigation or after the player appears.
+        if (currentRoute == PLAYER_ROUTE && navController.currentDestination?.route == PLAYER_ROUTE &&
+            playerIsEmpty(tuner.channel.value != null, vodTuner.playing.value != null, tuner.waitingForEngine.value)
+        ) navController.popBackStack()
+    }
     // The request dies with the stream, so the next one starts without a window the user never asked
     // for; without this, stopping and then previewing another channel would bring the old one back.
     LaunchedEffect(nothingPlaying) { if (nothingPlaying) miniRequested.value = false }
@@ -855,3 +862,6 @@ fun NavHostController.navigateToTab(destination: MobileDestination) {
         restoreState = true
     }
 }
+
+internal fun playerIsEmpty(hasChannel: Boolean, hasFilm: Boolean, waiting: Boolean) =
+    !hasChannel && !hasFilm && !waiting

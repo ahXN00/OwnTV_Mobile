@@ -338,6 +338,7 @@ open class MainActivity : FragmentActivity() {
      */
     private fun closedThePipWindow() {
         val playing = engine
+        if (tuner.channel.value != null && playing.error.value != null) return tuner.stop()
         if (!tuner.hasStream) {
             // Still opening: paused, so it does not start by itself behind the launcher.
             if (tuner.opening && playing.playRequested) playing.togglePlayPause()
