@@ -182,6 +182,8 @@ private fun ClockField(label: String, value: String, onValue: (String) -> Unit, 
     var focused by remember { mutableStateOf(false) }
     Column(modifier) {
         StageLabel(label, Modifier.padding(start = 2.dp, end = 2.dp, bottom = 6.dp))
+        // Kept on the text value: the state-based field handles focus, the keyboard and filtering differently.
+        @Suppress("DEPRECATION")
         BasicTextField(
             value = value,
             onValueChange = { typed -> onValue(typed.filter { it.isDigit() || it == ':' }.take(5)) },

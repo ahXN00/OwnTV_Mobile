@@ -520,7 +520,7 @@ class VodTuner(
         )
         when {
             movie != null -> subtitleController.setMovie(pid, movie, null, filePath)
-            show != null && episode != null -> subtitleController.setEpisode(pid, show, episode, null, filePath)
+            show != null -> subtitleController.setEpisode(pid, show, episode, null, filePath)
             else -> subtitleController.clear()
         }
         val subtitleItem = subtitleController.current.value

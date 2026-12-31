@@ -660,9 +660,6 @@ class GuideViewModel(
             ?.title
     }
 
-    /** Watch the channel itself — the same tuner the Live screen and the mini player are showing. */
-    fun watch(channel: ChannelEntity) = tuner.switchTo(channel)
-
     /** Replay a programme from the provider's archive; [inApp] runs when it plays in this app. */
     fun watchFromStart(channel: ChannelEntity, programme: EpgProgrammeEntity, inApp: () -> Unit) =
         tuner.watchFromStart(programme, channel, inApp)

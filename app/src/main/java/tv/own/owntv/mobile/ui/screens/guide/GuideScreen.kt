@@ -49,7 +49,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
@@ -955,7 +954,7 @@ internal fun ProgrammeSheet(
     onDismiss: () -> Unit,
 ) {
     val palette = LocalStagePalette.current
-    val locale = Locale.current.platformLocale
+    val locale = LocalConfiguration.current.locales[0]
     val times = rememberGuideTimeFormat()
     val full by produceState(programme, programme.id) { value = vm.fullProgramme(programme) }
     val reminderRows by vm.reminderRows.collectAsStateWithLifecycle()
@@ -1122,7 +1121,7 @@ private fun GuideOrderSheet(
     onAutoMatch: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val locale = Locale.current.platformLocale
+    val locale = LocalConfiguration.current.locales[0]
     val title = stringResource(R.string.content_epg_order_title)
     MobileBottomSheet(onDismissRequest = onDismiss, title = title) {
         StageSheetHeader(title = title, subtitle = stringResource(R.string.content_epg_order_hint))
