@@ -6,7 +6,7 @@ Each entry is one line about what it does and one line about where it lives. Ski
 stop where something looks useful.
 
 > **The basics:** tap to open · **long-press** almost anything for its menu · swipe back to go up.
-> Long-press is where favourites, rename, hide, record, catch-up and download live.
+> Long-press is where favorites, rename, hide, record, catch-up and download live.
 >
 > **No gesture is the only way to do something.** Every gesture in the player also has a button.
 
@@ -20,16 +20,16 @@ A fresh install walks you through the same steps as the television:
 Welcome  →  Display  →  Disclaimer  →  Set up OwnTV  →  Profile  →  Add a playlist  →  Import  →  All set
 ```
 
-1. **Welcome** — the language picker is on this screen: one of 28, or **System default**. Tap
-   **Get started**.
-2. **Display** — interface zoom and font size, with a sample that resizes as you adjust, the
-   **App icon**, and whether Live TV shows a preview.
+1. **Welcome** — the language picker is on this screen: one of 29, or **System default**. Tap
+   **Get Started**.
+2. **Display** — interface zoom and font size, with a sample that resizes as you adjust, and the
+   **App icon**.
 3. **Disclaimer** — OwnTV is a player; you bring the sources.
 4. **Set up OwnTV** — **New profile**, **Restore a backup**, or **From another device** (copy
    everything off a television you already have — see below).
 5. **Profile** — name, avatar, and optionally a **Kids** profile or a PIN.
 6. **Add a playlist** — **Remote** (type it on a computer or another device's browser), **Type it
-   here** (Xtream, M3U or Stalker), **Import** a backup file, or **Existing** (only when another
+   here** (Xtream, M3U, Stalker, Jellyfin, WebDAV or SMB), **Import** a backup file, or **Existing** (only when another
    profile already has one). **Skip for now** is a valid answer.
 7. **Import** runs, counting channels, films and series as they arrive.
 8. **All set** — **Add a TV guide** goes straight to
@@ -37,21 +37,27 @@ Welcome  →  Display  →  Disclaimer  →  Set up OwnTV  →  Profile  →  Ad
 
 ### 📺 Coming from the television?
 **Where:** step 4 → **From another device**, or **Restore a backup**
-No file needed for the first one: on the television open **More → Local sync** and turn **Sync
-mode** on, then pick **From another device** here. The phone finds it on the network or scans its
-code, you type the 6-digit PIN once, tick what to bring across, and see exactly what will change
-before it changes. A phone being set up only ever *receives* — nothing on the television is altered.
-The television's profile in use is created here with its name and its PIN; if it has a PIN, OwnTV asks
-for it before it opens.
-A backup made on the TV also restores here, encrypted ones included — and **Restore a backup** asks
-what to bring back before it applies anything, so you can take the playlists and leave the old
-device's settings behind. The app opens once the restore is complete and starts downloading the
-restored playlists straight away. An Xtream playlist whose password was not in the backup waits
-instead: the last screen names it, and typing the password in that playlist's **Edit** form loads it — or the
-full address, where it shows `***`. The eye
-button on the password field shows the saved password.
-Later on, the full two-way version lives at
-More → [Local sync](#-local-sync-with-your-tv).
+
+To copy straight from the television (no file needed):
+
+1. On the television, open **More → Local sync** and turn **Sync mode** on.
+2. On the phone, choose **From another device**. The phone finds the television on your network, or you
+   scan the television's code.
+3. Type the 6-digit PIN.
+4. Tick what you want to bring across. You see what will change before it changes.
+
+Nothing on the television is changed. The television's profile in use is created on the phone with its name
+and its PIN. If it has a PIN, OwnTV asks for it before it opens.
+
+You can also use a backup file. A backup made on the TV restores here, encrypted ones too.
+**Restore a backup** asks what to bring back first, so you can take the playlists and leave the old
+settings. When the restore is done, the app opens and starts to download your playlists.
+
+If the backup has no password, an Xtream password is not in it. The last screen names that playlist. Open
+its **Edit** form and type the password (or the full address, where you see `***`), and it loads. The eye
+button on the password field shows what you typed.
+
+Later, you can keep both devices the same with More → [Local sync](#-local-sync-with-your-tv).
 
 ---
 
@@ -66,8 +72,8 @@ Each page has its title and, under it, where you are — **"‹ Sky Cinema · 9 
 to change category. Top right: the **playlist** button, **search** and **your avatar**, which opens **More**.
 
 - **Tap the tab you are already on** — or long-press it — to jump that list back to the top.
-- **More** (tap your avatar) holds your profile and **Switch**, **Settings**, Downloads, Files, Favourites,
-  History, Backup, Local sync, the error log and About.
+- **More** (tap your avatar) holds your profile and **Switch**, **Settings**, Downloads, Files, Favorites,
+  History, Backup & Restore, Local sync, the Error log and About.
 - The **playlist button** at the top right switches which playlist the whole app is showing.
 
 ---
@@ -172,7 +178,7 @@ it to unlock. Back only shows it too. The volume keys and the next-episode card 
 ## 📥 Playlists & sources
 
 ### ➕ Add a playlist
-**Where:** Settings → Sources & guide → **Playlists** → Add, or the first-run wizard
+**Where:** Settings → Sources & guide → **Playlists** → **Add Source**, or the first-run wizard
 **Xtream** (server, user, password), **M3U** (a URL, or a file picked with your phone's file picker),
 or **Stalker/Ministra** (portal URL + MAC, with an optional username and password, and optional Serial
 Number, Device IDs and Signature).
@@ -202,6 +208,12 @@ anything playing and takes a few minutes, and what it measures is kept even when
 number says less. **Ignore connection limit**, under Re-test, lets Multiview and recordings try more
 streams than the playlist reports; a stream the provider refuses still says so.
 
+### 🔁 Refresh a playlist
+**Where:** Settings → Sources & guide → Playlists → tap a playlist
+- **Resync now** gets the newest channels, films and series and keeps what you saved.
+- **Resync and remove missing titles** also removes titles your provider no longer has.
+- **Auto refresh** (in **Edit**, or while adding) does it for you: off, on startup, or when the data is old.
+
 ### ⚡ What to sync, and running it in the background
 **Where:** while adding, and Settings → Sources & guide → Playlists → Edit
 Choose per section whether Live, Movies and Series are fetched. A big import offers **Run in
@@ -213,13 +225,13 @@ Turn on **Clean channel names** and that playlist's channels lose a country pref
 `DE:`) and a quality tag at the end (`HD`, `FHD`, `4K`, `HEVC`) everywhere they appear: "UK| News
 One HD" shows as "News One". **Also remove** takes your own words, separated by `;`, removed from
 the start or end of every name. Saving refreshes the playlist. Guide matching still uses the
-provider's names, channels you renamed in Customize keep your name, and favourites and history stay
+provider's names, channels you renamed in Customize keep your name, and favorites and history stay
 put. Switch it off and the next refresh brings the original names back.
 
 ### 🗑️ Delete a playlist
 **Where:** Settings → Sources & guide → Playlists → tap a playlist → **Delete**
 Removes the playlist with its channels, movies and series from every profile, and with them the
-favourites, history, resume points, manual order and reminders that belonged to it. Adding the same
+favorites, history, resume points, manual order and reminders that belonged to it. Adding the same
 playlist again does not bring those back. Downloads and recordings stay.
 
 ### Jellyfin
@@ -227,7 +239,7 @@ playlist again does not bring those back. Downloads and recordings stay.
 OwnTV connects to a Jellyfin 10.10 or later server you already run; setting up the server itself is
 done in Jellyfin.
 
-**Where:** Settings → Sources & guide → Playlists → Add Source → **Jellyfin**
+**Where:** Settings → Sources & guide → Playlists → Add Source → **Type it here** → **Jellyfin**
 
 Enter the server's address, then sign in with your Jellyfin username and password, or tap
 **Quick Connect** and enter the code it shows in Jellyfin on a device that is already signed in. OwnTV then lists the server's libraries; tap **Start Import**. The server joins your playlists.
@@ -301,7 +313,7 @@ Show them all merged, or narrow the whole app to one. Rows carry the provider's 
 one is loaded.
 
 **Order:** Settings → Sources & guide → **Playlists** → tap a playlist → **Move up** / **Move down**. Every
-list that shows several playlists follows this order, the TV Guide, search and favourites included. A
+list that shows several playlists follows this order, the TV Guide, search and favorites included. A
 playlist keeps the colour of its mark when you move it. Jellyfin servers have an order of their own.
 
 ### 📡 Stalker portals
@@ -318,26 +330,27 @@ your phone's date & time** — Stalker validates timestamps.
 The channel plays in a **preview at the top** of the list, with what is on now and next — muted
 unless Settings → Live TV → **Preview sound** is on. **Tap the same channel again**, or the picture,
 for full screen. Back closes the preview. Sideways or on a tablet the preview sits beside the list.
-A channel on **Home**, in **Favourites** or in **History** plays full screen straight away; one found
+A channel on **Home**, in **Favorites** or in **History** plays full screen straight away; one found
 in **Search** opens Live TV with it in the preview.
 
 ### ⭐ The long-press menu
 **Where:** long-press any channel
-Favourite · Rename · Hide · Match EPG · EPG offset · Move · Move to category · **Record** ·
-**Add to Multiview** · Catch-up · Play in another app. Inside a custom category: **Remove from this category**.
+**Add to Favorites** · **Rename** · **Hide channel** · **Match EPG** · **EPG time offset** · **Move** · **Move to
+category…** · **Record** · **Schedule recording…** · **Add to Multiview** · **Catch-up** · **Play in external
+player**. Inside a category of your own: **Remove from this category**.
 What you **Move** keeps its place in **A–Z** and **Provider** alike; everything you never moved follows the
 sort around it. Favorites and History always keep their own order (newest first), so their sort button reads
 **Newest first** and is greyed out. Deleting a download or a recording asks first. **Settings → Layout → Long-press menus**
 rearranges each menu with ↑ ↓, hides an action with the eye, and **Reset** brings it back as shipped.
 
 ### 🏷️ Categories
-**Tap the line under the title** for the categories sheet: Favourites, Recently watched, Catch-up,
+**Tap the line under the title** for the categories sheet: Favorites, Recently watched, Catch-up,
 All channels, then your provider's groups with counts and a search field. **Settings → Layout → Browsing &
 lists** can leave out **Catch-up** or **All channels**; Live TV then opens on your first category. All
 channels stays while the playlist has channels with no category, since they would otherwise be in no
 list at all. The
-last category is remembered per profile (only the ones you pick); **TV Guide follows Live TV** makes the
-TV Guide open on it and share it. A channel tapped in **Search** opens Live TV on that channel's own
+last category you pick is remembered per profile (**Settings → Layout → Browsing & lists** →
+**Remember last category**); **TV Guide follows Live TV** there makes the TV Guide open on the same one. A channel tapped in **Search** opens Live TV on that channel's own
 category, scrolled to it.
 **Linked folders:** a category of your own can follow whole provider folders, and what the provider adds
 later shows up by itself. Hold a folder → **Add to a category of mine**, or in Customize use **Linked
@@ -382,7 +395,7 @@ list — tick **Include guide logos** there and the matched channels also take t
 as **Guide days to keep** is set to — and there's a search box.
 
 **Tap a programme** for its synopsis, **Watch channel**, **Watch from start** (catch-up),
-**Record**, **Record every showing** and **Favourite**.
+**Record**, **Record every showing**, **Remind me** and **Add to favorites**.
 
 ### ➕ Add guide data
 **Where:** Settings → Sources & guide → **EPG sources**
@@ -475,6 +488,12 @@ its row says **Stopped: no space left**.
 formatted as **FAT32** — many USB sticks and SD cards — take no file over 4 GB, so a long recording goes on
 there in a second file with an entry of its own, **Title (2)**. Play, export and delete it like any other.
 
+**Recording settings** (Settings → Watching & recording):
+- **Record what I’m watching** adds the Record button to the player.
+- **Keep one stream free for watching** leaves one of your provider's connections for you.
+- **Record on mobile data** allows recording without Wi-Fi.
+- **Start early** and **Keep going after the end** add time before and after a programme.
+
 > A recording costs one of your provider's connections and says so before it starts.
 
 > **Copy-protected channels cannot be recorded.** Where a provider protects a channel with DRM,
@@ -516,8 +535,8 @@ Search, sort, and **Grid | List** in the tools row; the line under the title pic
 bar, in the grid and the list alike; a show carries the bar of its latest part-watched episode.
 
 ### ▶️ A film or a show
-Tap for its page: backdrop, cast, chips, **Resume** or **Play**, favourite, download, season chips
-(**Specials** last, when the show has them) and episode progress. Each episode shows TMDB's picture, else the
+Tap for its page: backdrop, cast, chips, **Resume** or **Play**, favorite, download, season chips
+(**Specials** last, when the show has them) and episode progress. Downloading a whole show or season first asks "Download N episodes?". Each episode shows TMDB's picture, else the
 provider's own picture of it, else the show's backdrop. A show **opens on the episode you last watched**; one you have not started
 plays from Season 1 Episode 1, with **Specials** after the last season.
 
@@ -527,8 +546,10 @@ changes that to always resuming, or always starting from the beginning. A film y
 ten seconds never asks.
 
 ### 🔧 The long-press menu
-Favourite · Download · Hide · Rename · Move · Move to category · Mark watched/unwatched ·
-TMDB details · Trailer · Check TheIntroDB · Play in another app.
+**Add to Favorites** · **Download** · **Hide** · **Rename** · **Move** · **Move to category…** · **Mark as
+watched** / **Mark as unwatched** · **Movie details** (on a series: **Series details**) · **Play trailer** ·
+**Update details** · **Set TMDB name** · **Check TheIntroDB** · **Play in external player** · **Remove from
+History**. Some appear only when they fit the title.
 
 ---
 
@@ -538,10 +559,11 @@ TMDB details · Trailer · Check TheIntroDB · Play in another app.
 Posters, plots, cast and trailers. **Metadata source** picks provider-only, provider + TMDB, or TMDB
 only; **Language** sets the language of plots and artwork, separately from the app's own language.
 
-OwnTV asks TMDB directly. If your network can’t reach TMDB, OwnTV uses its relay.
-Only requests through the relay count towards your daily allowance.
+OwnTV asks TMDB directly. If your network can’t reach TMDB, OwnTV uses its own relay. Everyone shares the
+relay, so each device has a limit per minute, hour and day. When it is used up, TMDB details pause for a
+while; your playlist's own information keeps working. Asking TMDB directly has no such limit.
 
-You can still use your own key or server. Tap **Test connection** to check it.
+You can still use your own key or server. Tap **Test current connection** to check it.
 
 ---
 
@@ -614,22 +636,23 @@ gets the button, in OwnTV too.
 
 ---
 
-## 🔎 Search · 🕐 History · ⭐ Favourites
+## 🔎 Search · 🕐 History · ⭐ Favorites
 
 ### 🔎 Search
 **Where:** the magnifying glass at the top right
 One field over channels, films and shows, grouped with a count for each. Once you type, filter
 chips — **Live TV / TV Shows / Movies / Series** — narrow the results; tap to turn one on or off,
 several at once, none for everything. Letter case never matters, in any alphabet. Recent searches are kept per profile,
-and three chips offer **Continue watching**, **Unwatched favourites** and **Channels**.
+and three chips offer **Continue watching**, **Unwatched** (favorite films and series you have not watched)
+and **Channels** (your favorite channels).
 **TV Shows** lists programmes from the stored guide whose title matches, on now or within the next 12
 hours, with the channel and time; tap one to open that channel.
 Every match is listed, up to 500 of each kind, so a word your provider carries hundreds of — "CNN",
 say — doesn't need a narrower search to reach the rest. Words match from their start, and a dash
 or other mark counts as a gap: "Spider-M" finds every Spider-Man.
 
-### ⭐ Favourites & 🕐 History
-**Where:** More → Favourites / History
+### ⭐ Favorites & 🕐 History
+**Where:** More → Favorites / History
 Long-press a history row to remove it; **Clear** wipes it by type.
 
 ---
@@ -698,9 +721,6 @@ refuses to start a stream on mobile data.
 
 ## 🎛️ The player
 
-mpv lists teletext subtitles by language, one entry per language. **SDH** marks subtitles for the
-hard of hearing. ExoPlayer can’t show teletext subtitles. Switch the channel to mpv to see them.
-
 Every gesture above also has a button on the control bar:
 
 | Button | What |
@@ -714,17 +734,20 @@ Every gesture above also has a button on the control bar:
 | **⏮ · ⏭** | Live: the previous or next channel in the list you are watching, wrapping round at both ends. Shown when the list has two or more channels. "Next" on a headset or the phone's media controls does the same as ⏭ |
 | **Aspect** | Fit · Fill · Stretch · Original · Force 16:9 · Force 4:3 · Force 20:9 |
 | **Quality** | Only when the stream offers several picture sizes. Auto, or one size for what is playing now |
-| **Favourite** | Adds what is playing; for an episode, its series. Not shown for a recording or a file on the phone |
+| **Favorite** | Adds what is playing; for an episode, its series. Not shown for a recording or a file on the phone |
 | **Catch-up** | *Go back to…* on archive channels |
 | **Sources** | Live: the same channel in another quality, category or playlist, the one playing ticked; tap one to switch. Locked and hidden channels are left out |
 | **Previous channel** | Back to the channel you watched before; tap again to flip back. Headphone "previous" does the same on live |
-| **⇄** | Swap the player engine |
+| **⇄ Player** | Swap the player engine |
 | **Channels** | The channel list, categories first. Hold a channel, or tap its guide icon, for its programmes without leaving the picture |
-| **Mini player** | Shrink and keep browsing |
-| **Sound only** | Drop the picture, keep the sound |
+| **Mini-player** | Shrink and keep browsing |
+| **Audio only** | Drop the picture, keep the sound |
 | **Record · Multiview** | Once enabled in Settings |
 | 🌙 **Sleep timer** | 15–90 min, end of programme on a live channel, or end of movie / episode (the next episode then does not start); green while running. Stopping playback yourself cancels it. **Also turn off the screen** locks the phone when it ends — Android asks for permission once |
 | **Info** | The technical readout (on mpv including **Interlacing**: none, deinterlaced by the player or by the phone, or not deinterlaced) — and **Report** appears while it is open |
+
+**Teletext subtitles:** mpv lists them by language, one entry per language. **SDH** marks subtitles for
+the hard of hearing. ExoPlayer can’t show teletext subtitles, so switch the channel to mpv to see them.
 
 **Back stops the stream.** The mini-player button and the swipe down are what keep it playing.
 
@@ -757,8 +780,8 @@ Play, pause and skip from the notification or the lock screen. **Close** on it, 
 paused, or swiping OwnTV out of the recent apps ends what is playing; a film or episode keeps its place
 for **Resume**. If you pause there while you are out of the app, it is still paused when you come back.
 
-### 🎧 Sound only
-**Where:** the headphones button in the player, or the floating window's menu
+### 🎧 Audio only
+**Where:** the **Audio only** (headphones) button in the player, or the floating window's menu
 Keeps the sound, drops the picture — the phone's biggest battery and data saving. It can switch
 itself on **when the screen goes off** or **on mobile data**, and it remembers your choice per
 channel. A channel that starts this way plays in the docked bar instead of full screen; open it from
@@ -785,7 +808,7 @@ If the connection to the receiver drops, OwnTV says that instead, so you know th
 ## 🔄 Local sync with your TV
 
 **Where:** More → **Local sync**
-Swap playlists, profiles, favourites, history and resume positions with the television over your own
+Swap playlists, profiles, favorites, history and resume positions with the television over your own
 Wi-Fi. No account, no cloud, no file. **Only the profile in use syncs**, into the profile in use on
 the TV, whatever their names — like one viewer on two screens.
 
@@ -820,10 +843,10 @@ with Local sync open on both; the other device asks "Allow auto-sync?".
 
 ## 👥 Profiles
 
-**Where:** More → **Profiles**
-Each has its own favourites, history, resume points and layout. Add a **PIN**, or make it a **kids
+**Where:** Settings → **Profile** (to switch: your avatar → More → **Switch**)
+Each has its own favorites, history, resume points and layout. Add a **PIN**, or make it a **kids
 profile** to hide adult content everywhere. Pick one of ten drawn avatars — or **a photo of your
-own**, already while creating the profile. Downloading a whole show or season first asks "Download N episodes?".
+own**, already while creating the profile.
 
 **For the profile in use**, in Settings → Watching & recording → Profile: **Allow downloads** — off
 removes every Download button. **Save watch history** — one switch each for **Live TV**, **Movies** and
@@ -836,7 +859,7 @@ Backup & Restore and Local sync ask for. It is neither the profile PIN nor the c
 three locks, three PINs, and none opens another; 5 wrong tries on one make only that one wait 30 s.
 **Change PIN** and **Turn off** ask for the current one. **Also lock long-press menu changes** (shown
 while it is on, off by default) makes Hide, Move, Rename, locking a category and Remove from History
-ask for it too, until you leave the app or switch profile; favourites and playing never ask.
+ask for it too, until you leave the app or switch profile; favorites and playing never ask.
 
 **Protected profiles:** a profile with a PIN or a Settings lock is protected, and so are its playlists.
 A new profile gets only the playlists no protected profile uses (none, if every one belongs to one).
@@ -845,7 +868,7 @@ or deleting it ask one of its PINs. Local sync never touches it unless it is the
 
 **Where a profile opens:** Settings → App → **App startup** — Home, the last channel (full screen),
 **Last channel · TV Guide** or **Last channel · Live TV** (that tab opens on the channel's category with
-the channel in the preview), Favourites, or one chosen channel.
+the channel in the preview), **Live · Favorites**, or **Specific channel**.
 
 ---
 
@@ -869,7 +892,7 @@ with its opacity. Real frost needs Android 12+.
 
 ### 🔤 Fonts & size
 **Where:** Settings → Appearance → **Fonts & text size**, **Popup size** and **UI zoom**
-Six font families for the interface and for popups, and interface zoom. Text size and zoom are kept per profile.
+Seven font families for the interface and for popups, and interface zoom. Text size and zoom are kept per profile.
 
 ### 🗂️ Customize
 **Where:** Settings → Content & metadata → **Customize categories & items**
@@ -882,21 +905,20 @@ nothing else: it does not open Settings.
 **Lock a category with a PIN** — in the categories sheet of Live TV, the TV Guide, Movies or Series,
 hold a playlist category → **Lock with PIN**. It uses the category lock PIN (the first lock asks you to set
 one). The category stays in the list with a lock; its channels, films and shows stay out of everything
-else (search, Guide, Home, favourites, history, Downloads, recordings) until you open it with
+else (search, Guide, Home, favorites, history, Downloads, recordings) until you open it with
 **Enter PIN**. It stays open until you leave the app or switch profile — leaving also stops anything
 playing from it, the floating window included. **Remove lock** in the same menu asks the PIN, and
 removing the category lock PIN unlocks every category. 5 wrong PINs → a 30 s wait.
 
 ### 🏠 Home & layout
 **Where:** Settings → Layout → **Home screen**
-Reorder or hide Home rows — including **Favourite movies** and **Favourite series**, which open the
+Reorder or hide Home rows — including **Favorite movies** and **Favorite series**, which open the
 film or show — switch channel rows between cards and *On now*, and choose whether Now
 Trending is the detailed hero or a plain poster row.
 
-**Popular**, **Top rated** and **New in cinemas and on TV** show only films and series from your
-playlists. What **Popular** shows is not repeated under
-**New in cinemas and on TV**. Switch any of them off in **Settings → Layout → Home screen**. They update only when OwnTV
-can reach TMDB directly.
+**Popular**, **Top rated** and **New in cinemas and on TV** are on by default and show only films and
+series from your playlists. What **Popular** shows is not repeated under **New in cinemas and on TV**. You
+can switch each one off here. They update only when OwnTV can reach TMDB directly.
 
 ---
 
@@ -910,19 +932,19 @@ finds any setting by its name, and **Quick** holds the rows you pin yourself by 
 | **Live TV player** (+ per playlist) | Player | Which engine opens a channel |
 | **Give up on a channel after** (+ per playlist) | Live TV | Bounds how long a dead channel can spin |
 | **Movies & Series player** (+ per playlist) | Player | Which engine opens films and episodes |
-| **Catch-up time zone** | Sources & guide | **Automatic** (default) uses the Xtream panel's own zone; Device or a fixed offset otherwise |
+| **Catch-up** → **Time zone** | Sources & guide | **Automatic** (default) uses the Xtream panel's own zone; Device or a fixed offset otherwise |
 | **Catch-up time zone per playlist** | Sources & guide | One provider's archive on a different clock (quarter-hour zones included) |
 | **Live latency** (+ per playlist) | Live TV | Closer to live, or steadier. **Low latency**, or a **Custom** value under 8 seconds, asks first |
-| **Pre-buffer** (+ per playlist) | Live TV | Collect a few seconds first on a flaky provider. A playlist with its own value keeps it |
+| **Pre-buffer live streams** (+ per playlist) | Live TV | Collect a few seconds first on a flaky provider. A playlist with its own value keeps it |
 | **Hardware decoding** | Picture | On for smooth 4K and less heat; off only to diagnose. A film that is playing changes over at once, in its place |
 | **Multiview** | Watching & recording | Off by default; also sets the tile ceiling |
 | **Record what I'm watching** | Watching & recording | Adds the Record button to the player |
 | **Auto frame rate for films and series** · **for Live TV** | Picture | Two switches; an earlier single setting carries into both. Off by default; full screen, seamless switches only; warns where the display can't be asked |
 | **Film buffer** · **Network timeout** · **Reconnect attempts** | Player | Films, episodes and catch-up on a bad line. Auto / 1 = as before |
-| **Reset saved live TV player choices** | Player | Undo per-channel player choices |
+| **Saved live TV player choices** · **Saved player choices** | Player | **Reset** forgets the player you picked for single channels, films and episodes |
 | **External player** | Player | Separate switches for **Live TV**, **Movies** and **Series**: watching opens VLC, MX Player or another app instead of OwnTV's player. Recordings follow Live TV, downloads follow Movies and Series. The Live TV preview and protected (DRM) channels stay in OwnTV |
 | **Catch-up** → **Play catch-up in** | Sources & guide | Which player opens **Watch from start**: OwnTV, another app, or ask each time. Protected (DRM) channels and **Go back to…** always play in OwnTV |
-| **Custom DNS** | App | ExoPlayer uses the custom resolver. mpv uses system DNS |
+| **DNS** → **Use custom DNS** | App | ExoPlayer uses the custom resolver. mpv uses system DNS |
 | **Delay for this output** | Sound & subtitles | An audio delay for the output playing now — Bluetooth, the phone's speakers, headphones, HDMI — each saved on this device only |
 | **FFmpeg audio for ExoPlayer** | Sound & subtitles | Decode sound the phone has no decoder for. Off by default; applies after a restart |
 | **Saved zoom** · **Saved volume** | Picture · Sound & subtitles | Each count and reset applies only to your current profile. Resetting one keeps the other |
@@ -931,7 +953,8 @@ finds any setting by its name, and **Quick** holds the rows you pin yourself by 
 | **Prefer SDR** | Picture | Both ExoPlayer and mpv prefer SDR when the stream offers both SDR and HDR. Off by default; applies from the next channel or film |
 | **Free frame timing** | Picture | For a picture that stutters on ExoPlayer but is smooth on mpv: each frame is shown at its own time. Off by default; applies at once on live TV, to films from the next one |
 | **Dolby and DTS passthrough** · **Night mode** · **Volume leveling** | Sound & subtitles | Send Dolby/DTS undecoded (on) or decode in the app; turn loud scenes down; even out loudness between channels. Night mode and leveling work on both engines |
-| **Maximum video quality** · **Maximum quality on mobile data** | Picture | The highest picture played when a stream offers several; the mobile-data limit follows a Wi-Fi ⇄ mobile switch while playing |
+| **Maximum video quality** | Picture | The highest picture played when a stream offers several |
+| **Maximum quality on mobile data** | Player | The same limit for mobile data; it follows a Wi-Fi ⇄ mobile switch while playing |
 | **Software decoding above 1080p** | Picture | Off. Lets 4K play in software when hardware decoding is off or fails; only for a fast phone |
 | **Tunneled playback** | Picture | Experimental, off. Only on phones that support it; turns itself off after a failure |
 | **Preferred audio / subtitle language** | Sound & subtitles | Per profile, 50 languages. **Original language** (audio) plays a film or series in the language it was made in, when the stream has it |
@@ -964,21 +987,59 @@ favorites, and this device has no profile of that name, OwnTV says that the prof
 | Problem | Try this |
 |---|---|
 | A channel stutters or won't open | The **⇄** button in the player — compatibility mode |
+| Black picture, or nothing plays | Tap **⇄** to switch the player engine. Check that **Audio only** is off. Try another channel: if none plays, check your internet and **Resync now** the playlist |
+| Buffering | Settings → Live TV: raise **Pre-buffer live streams**, or set **Live latency** to **Stable**. For films: Settings → Player → **Film buffer**. Stop other streams on the same account |
+| No sound | Check the phone's volume and tap with two fingers to unmute. Try **⇄**. Turn off **Dolby and DTS passthrough**, or turn on **FFmpeg audio for ExoPlayer** (Settings → Sound & subtitles) |
+| A playlist does not sync | Read the message. Check the address, username and password under **Edit**, and your internet. Then **Resync now** |
 | Channel won't play at all | It already tried every engine and format. **Retry** goes through them again. See More → **Error log** |
 | "Too many connections" | Wait — OwnTV counts down and retries by itself |
 | The screen keeps sleeping | Only if nothing is playing; check the channel actually started |
 | Stalker portal refuses the login | Re-check the MAC and your phone's **date & time** |
-| Guide is blank | Settings → Sources & guide → **EPG sources** — add a feed, sync it, then **Auto-match** |
+| Guide is blank | Settings → Sources & guide → **EPG sources** — add a feed, sync it, then **Auto-match EPG** |
+| Guide times are wrong | Check the phone's date and time. Then set **EPG time offset**: for everything under Settings → Sources & guide, or for one channel by long-pressing it |
 | A series says "Could not load the episodes" | The provider refused the episode list; the code in brackets (e.g. HTTP 407) says why. Stop any other stream on the account and open the series again |
 | "OwnTV cannot save files in this folder" | The card or drive may be write-protected or full. Pick another folder; the old one stays in use until then |
 | Downloads won't start | Settings → App — **Download over Wi-Fi only** may be on |
 | It plays on the phone instead of the TV you cast to | The receiver cannot play that stream: raw MPEG-TS without an HLS version, a protected channel, or a file on the phone |
 | Update won't install | Android asks you to allow installs from OwnTV the first time |
-| A new version causes trouble | **Settings → App → Go back to the previous version**. Playlists, favorites, history and settings stay, also what you changed since the update. One version back, not further |
-| "OwnTV does not start" | OwnTV closed three times in a row while starting. **Go back** installs the version before, with your data; **Try again** starts this one once more |
+| "Couldn't check for updates" | Press **Try again**. Check your internet |
+| A new version causes trouble | See **Go back to the previous version** below |
+| "OwnTV does not start" | See below |
+| Moving to a new phone | More → **Backup & Restore**, save a backup with a password, then choose **Restore a backup** on the new phone. Or use [Local sync](#-local-sync-with-your-tv) |
 
-**Still stuck?** More → **Error log** exports a report. Bring it to
-[t.me/owntvplayer](https://t.me/owntvplayer).
+### ⬆️ Updates
+**Where:** Settings → App → **Check for updates**, or More → **About**
+1. Make a backup first: More → **Backup & Restore**.
+2. Tap **Check for updates**, then **Update now**.
+3. Android asks you to install. The first time, allow installs from OwnTV.
+4. If Google Play Protect stops it, tap **More details**, then **Install without scanning**.
+
+### ↩️ Go back to the previous version
+**Where:** More → **About** → **Go back to the previous version**
+
+The button is there only after you updated OwnTV on this phone, for 30 days. It goes back one version. It
+is not there on a new install, or after you already went back.
+
+1. Tap **Go back to the previous version**. You need internet.
+2. Tap **Go back**. OwnTV downloads the older version.
+3. Install it when Android asks.
+
+Your playlists, favorites, history and settings stay, also what you changed since the update. If the
+update changed the database and there was not enough free storage to keep a copy of the old one, going back
+is not possible. The update check does not offer you the version you left again, only a newer one.
+
+**"OwnTV does not start":** if OwnTV closes three times in a row while it starts, this screen appears (under
+the same conditions as above). **Go back** installs the version before. **Try again** starts this version
+once more. If your data cannot be saved, the screen says so: **Go back anyway** returns your data as it was
+before the update, and what you changed since then is lost.
+
+### 🐞 Report a problem
+1. Open More → **Error log**. It shows the last crash and recent playback failures.
+2. Tap **Export** to save the report. The saved file also says why the app was closed.
+3. Send it to [t.me/owntvplayer](https://t.me/owntvplayer) and say what you did.
+
+For a hard playback problem, turn on **Detailed playback logging** (Settings → App) first, make the problem
+happen again, then export.
 
 ---
 
@@ -988,5 +1049,5 @@ favorites, and this device has no profile of that name, OwnTV says that the prof
 - **Swipe down** in the player keeps the stream; **Back** stops it. That is the whole difference.
 - Turn the phone **sideways** on a channel screen to go full screen without reaching for a button.
 - **Pin your own Quick toggles** — long-press any switch in Settings.
-- Use **Test connection** to check your own TMDB key or server.
+- Use **Test current connection** to check your own TMDB key or server.
 - If you also use the television, **Local sync** saves setting everything up twice.
