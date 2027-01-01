@@ -1,6 +1,9 @@
 package tv.own.owntv.mobile.ui.screens.live
 
 import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -377,7 +380,7 @@ class LiveTuner(
     }
 
     /** Puts the open grid away, its streams with it; null while there is none. The player screen sets it. */
-    var closeMultiview: (() -> Unit)? = null
+    var closeMultiview by mutableStateOf<(() -> Unit)?>(null)
 
     /** The grid is gone. Call it before anything else is tuned; after [stop] there is nothing left to do. */
     fun multiviewClosed() {

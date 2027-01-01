@@ -243,7 +243,7 @@ open class MainActivity : FragmentActivity() {
             // Outside everything else, so it holds during a database migration too.
             val playerOnScreen by pip.playerOnScreen.collectAsState()
             tv.own.owntv.mobile.ui.player.BrowseOrientation(playerOnScreen)
-            tv.own.owntv.mobile.ui.LocalizedContent(localeStore) {
+            tv.own.owntv.mobile.ui.LocalizedContent(localeStore, multiviewOpen = tuner.closeMultiview != null) {
             MobileTheme {
                 // A database migration still running after a second gets its own screen, so a quick one
                 // does not flash it; the shell starts once it has finished.
