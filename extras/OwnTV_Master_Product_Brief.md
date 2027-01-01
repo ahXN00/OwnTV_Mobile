@@ -403,7 +403,7 @@ eye and to nothing else, so selection is announced.
 | Build | AGP 9.5.3 / Gradle 9.9.4, JDK 25 |
 | UI | Jetpack Compose, Material 3, Compose BOM 2026.12.00, adaptive layouts |
 | Engine | `tv.own.owntv:core` + `:player-core` — Room, sync, EPG, backup, libmpv and Media3 |
-| Media | Media3 1.11.1 (the subtitle view only; the player itself is core's) |
+| Media | Media3 1.11.2 (the subtitle view only; the player itself is core's) |
 | DI | Koin 4.2.2 |
 | Networking / images | OkHttp 5 · Coil 3.6.2 |
 | Casting | Google Cast 22.3.1 + MediaRouter |

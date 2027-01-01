@@ -8,7 +8,7 @@
 > issues and pull requests) and **Thanks:** (community contributors), each left out when empty. The
 > detail is in the commit itself. Sections before v1.1.2 keep their old form.
 
-## v1.1.4 — unreleased
+## v1.2.0 — 2027-01-01
 
 ### ✨ New features
 - **A sideways swipe in movies, episodes and catch-up can be switched off** `ahXN00/OwnTV_Core@7eee1cf9`
@@ -125,6 +125,10 @@
 - **Multiview gives a tile's connection back before it asks for a new one** `ahXN00/OwnTV_Core@aed0fb2e`
 - **Going back survives a power cut between its two file renames** `ahXN00/OwnTV_Core@ff5f2618`
 - **The Kurdish translation is complete** `ahXN00/OwnTV_Core@44646de6`
+- **Bold text or a new language no longer closes Multiview** `f0064fd`
+- **Player errors on the phone speak of the device, not of the TV** `ahXN00/OwnTV_Core@33c14d92`
+- **Guide rows keep finished programmes when the provider sends only coming ones** `ahXN00/OwnTV_Core@b0676533`
+- **Retry on a recording its server could not take keeps what was recorded** `ahXN00/OwnTV_Core@0ec23075`
 
 **Closed:** issues #88, #89 · PRs #91
 
