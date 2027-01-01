@@ -8,7 +8,7 @@
 > issues and pull requests) and **Thanks:** (community contributors), each left out when empty. The
 > detail is in the commit itself. Sections before v1.1.2 keep their old form.
 
-## v1.2.0 — unreleased
+## v1.2.0 — 2027-01-01
 
 ### ✨ New features
 - **A sideways swipe in movies, episodes and catch-up can be switched off** `ahXN00/OwnTV_Core@7eee1cf9`
