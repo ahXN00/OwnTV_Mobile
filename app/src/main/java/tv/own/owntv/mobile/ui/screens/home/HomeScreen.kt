@@ -325,7 +325,7 @@ fun HomeScreen(
                                 is HeroItem.SeriesHero -> resumeGate(item.seekToMs) { vm.playEpisode(item.episode.id, it, onPlayerOpened) }
                             }
                         },
-                        onMenu = { menuFor = it.menuTarget() },
+                        onMenu = { menuFor = it.menuTarget().copy(watched = true) },
                     )
                     HomeRow.RECENT_CHANNELS -> LiveRow(
                         title = stringResource(R.string.home_row_recent_channels),
@@ -334,7 +334,7 @@ fun HomeScreen(
                         mode = vm.modeOf(row, state),
                         onToggleMode = { vm.toggleLiveMode(row) },
                         onOpenChannel = onOpenChannel,
-                        onMenu = { menuFor = it },
+                        onMenu = { menuFor = it.copy(watched = true) },
                     )
                     HomeRow.FAVORITE_CHANNELS -> LiveRow(
                         title = stringResource(R.string.home_row_favorite_channels),
@@ -364,16 +364,17 @@ fun HomeScreen(
                     HomeRow.CONTINUE_MOVIES -> ContinueRow(
                         title = stringResource(R.string.home_row_continue_movies),
                         items = state.continueMovies,
-                        type = MediaType.MOVIE,
                         onPlay = { item -> resumeGate(item.positionMs) { vm.playMovie(item.sourceItemId, it, onPlayerOpened) } },
-                        onMenu = { menuFor = it },
+                        onMenu = { menuFor = ContentTarget(MediaType.MOVIE, it.sourceItemId, it.title, it.posterUrl, watched = true) },
                     )
                     HomeRow.CONTINUE_SERIES -> ContinueRow(
                         title = stringResource(R.string.home_row_continue_series),
                         items = state.continueSeries,
-                        type = MediaType.SERIES,
                         onPlay = { item -> resumeGate(item.positionMs) { vm.playEpisode(item.targetItemId, it, onPlayerOpened) } },
-                        onMenu = { menuFor = it },
+                        // The menu is the show's: the row's own ids are the episode's.
+                        onMenu = { item ->
+                            vm.withSeriesOf(item.targetItemId) { s -> menuFor = ContentTarget(MediaType.SERIES, s.id, item.containerTitle ?: s.name, s.posterUrl, watched = true) }
+                        },
                     )
                     HomeRow.TMDB_POPULAR, HomeRow.TMDB_TOP_RATED, HomeRow.TMDB_NEW -> TrendingPosters(
                         items = state.tmdbRows[row].orEmpty(),
@@ -416,6 +417,7 @@ fun HomeScreen(
             onFavourite = { vm.toggleFavorite(type, id) },
             onDownload = if (downloadsAllowed) ({ download(type, id) }) else null,
             onInfo = { infoFor = item },
+            onHide = { vm.hide(type, id) },
             onDismiss = { trendingMenu = null },
         )
     }
@@ -440,6 +442,7 @@ fun HomeScreen(
             },
             onToggleFavorite = { vm.toggleFavorite(target.type, target.id) },
             onDownload = { download(target.type, target.id) },
+            onRemoveFromHistory = { vm.removeFromHistory(target.type, target.id) },
             onHide = { vm.hide(target.type, target.id) },
             onDismiss = { menuFor = null },
         )
@@ -592,9 +595,8 @@ private fun PosterRow(
 private fun ContinueRow(
     title: String,
     items: List<LauncherContinuationItem>,
-    type: MediaType,
     onPlay: (LauncherContinuationItem) -> Unit,
-    onMenu: (ContentTarget) -> Unit,
+    onMenu: (LauncherContinuationItem) -> Unit,
 ) {
     Column {
         RowHeading(title, count = items.size)
@@ -602,12 +604,12 @@ private fun ContinueRow(
             items(items, key = { it.stableKey }) { item ->
                 StagePoster(
                     imageUrl = item.posterUrl,
-                    title = item.title,
-                    subtitle = item.subtitle,
+                    // The show's name: an episode's own title is often only "S06E22".
+                    title = item.containerTitle ?: item.title,
+                    subtitle = item.seasonNumber?.let { stringResource(R.string.content_season_episode, it, item.episodeNumber ?: 0) } ?: item.subtitle,
                     progress = item.durationMs.takeIf { it > 0 && item.positionMs > 0 }?.let { item.positionMs.toFloat() / it },
                     onClick = { onPlay(item) },
-                    // The menu is about the film or the show, so a half-watched episode names its series.
-                    onLongClick = { onMenu(ContentTarget(type, item.sourceItemId, item.containerTitle ?: item.title, item.posterUrl)) },
+                    onLongClick = { onMenu(item) },
                     modifier = Modifier.width(PosterWidth),
                 )
             }

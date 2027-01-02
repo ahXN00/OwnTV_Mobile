@@ -15,16 +15,17 @@ import tv.own.owntv.mobile.R
 import tv.own.owntv.mobile.ui.stage.LocalStagePalette
 import tv.own.owntv.mobile.ui.stage.StageIcon
 
-/** The item a long press was made on, wherever it was made. [artUrl] is its poster, or a channel's logo. */
-data class ContentTarget(val type: MediaType, val id: Long, val title: String, val artUrl: String? = null)
+/** The item a long press was made on, wherever it was made. [artUrl] is its poster, or a channel's logo; [watched]
+ *  says it is there because it was watched. */
+data class ContentTarget(val type: MediaType, val id: Long, val title: String, val artUrl: String? = null, val watched: Boolean = false)
 
 /**
  * The short long-press menu: everything an item can do to itself, and nothing that needs the list it
  * would normally sit in — reordering a folder from a Home rail has no folder to reorder.
  *
  * The keys are the ones the rest of the app uses, so the order the user arranged in Settings still
- * applies here. The item's picture is on top, favourite and download under LIBRARY, hide under
- * ORGANIZE.
+ * applies here. The item's picture is on top, and the few actions are one group. Hiding takes it off
+ * Home only.
  */
 @Composable
 fun ContentActionsMenu(
@@ -32,6 +33,7 @@ fun ContentActionsMenu(
     isFavorite: Boolean,
     onToggleFavorite: () -> Unit,
     onDownload: () -> Unit,
+    onRemoveFromHistory: () -> Unit,
     onHide: () -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -61,15 +63,24 @@ fun ContentActionsMenu(
                 ),
             )
         }
+        if (target.watched) {
+            add(
+                SheetAction(
+                    key = "remove_history",
+                    label = stringResource(R.string.content_remove_history),
+                    icon = MobileIcons.History,
+                    group = 0,
+                    onClick = onRemoveFromHistory,
+                ),
+            )
+        }
         add(
             SheetAction(
                 key = "hide",
-                label = stringResource(
-                    if (target.type == MediaType.LIVE) R.string.content_hide_channel else R.string.common_hide,
-                ),
+                label = stringResource(R.string.home_hide),
                 icon = MobileIcons.VisibilityOff,
                 destructive = true,
-                group = 1,
+                group = 0,
                 onClick = onHide,
             ),
         )
@@ -84,10 +95,7 @@ fun ContentActionsMenu(
         title = target.title,
         actions = actions,
         onDismiss = onDismiss,
-        groupLabels = mapOf(
-            0 to stringResource(R.string.content_menu_group_library),
-            1 to stringResource(R.string.content_menu_group_organise),
-        ),
+        groupLabels = mapOf(0 to stringResource(R.string.content_menu_group_library)),
         leading = { TargetArt(target) },
     )
 }

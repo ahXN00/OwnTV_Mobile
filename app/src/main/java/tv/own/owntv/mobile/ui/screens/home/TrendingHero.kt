@@ -411,7 +411,8 @@ fun TrendingPosters(
 
 /**
  * Hold on the hero: WATCH (Play, Trailer, All versions), LIBRARY (favourites, download) and
- * DETAILS (More details, Why this title is here — both open the ⓘ sheet, which holds the why).
+ * DETAILS (More details, Why this title is here — both open the ⓘ sheet, which holds the why) and
+ * ORGANIZE (Hide from Home).
  * [onDownload] is null for a profile that may not download, and the row is left out.
  */
 @Composable
@@ -424,9 +425,11 @@ fun TrendingMenuSheet(
     onFavourite: () -> Unit,
     onDownload: (() -> Unit)?,
     onInfo: () -> Unit,
+    onHide: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
+    val gate: tv.own.owntv.mobile.ui.categorylock.MenuChangeGate = org.koin.compose.koinInject()
     val isMovie = item is TrendingHomeItem.Movie
     val title = item.snapshot.localizedTitle
     fun run(action: () -> Unit) {
@@ -481,6 +484,9 @@ fun TrendingMenuSheet(
         StageGroupLabel(stringResource(R.string.content_menu_group_details))
         StageMenuItem(label = stringResource(R.string.home_trending_more_details), onClick = { run(onInfo) }, icon = MobileIcons.Info)
         StageMenuItem(label = stringResource(R.string.home_trending_why_menu), onClick = { run(onInfo) }, icon = MobileIcons.AutoAwesome)
+        StageGroupLabel(stringResource(R.string.content_menu_group_organise))
+        // Asks for the Settings PIN first, like every other Hide, when its long-press switch is on.
+        StageMenuItem(label = stringResource(R.string.home_hide), onClick = { run { gate.run(onHide) } }, icon = MobileIcons.VisibilityOff, danger = true)
     }
 }
 

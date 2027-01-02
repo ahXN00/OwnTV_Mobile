@@ -7,10 +7,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import tv.own.owntv.core.content.AdultCategoryClassifier
-import tv.own.owntv.core.customize.CustomizationStore
-import tv.own.owntv.core.customize.CustomizeKeys
 import tv.own.owntv.core.database.dao.CategoryDao
-import tv.own.owntv.core.database.dao.ChannelDao
 import tv.own.owntv.core.database.dao.FavoriteDao
 import tv.own.owntv.core.database.dao.MovieDao
 import tv.own.owntv.core.database.dao.ProfileDao
@@ -18,6 +15,7 @@ import tv.own.owntv.core.database.dao.SeriesDao
 import tv.own.owntv.core.database.dao.SourceDao
 import tv.own.owntv.core.database.entity.FavoriteEntity
 import tv.own.owntv.core.download.DownloadManager
+import tv.own.owntv.core.home.HomeHidden
 import tv.own.owntv.core.model.MediaType
 import tv.own.owntv.core.repository.activeProfileSources
 import tv.own.owntv.core.settings.SettingsRepository
@@ -39,12 +37,11 @@ class ContentActions(
     private val sourceDao: SourceDao,
     private val profileDao: ProfileDao,
     private val categoryDao: CategoryDao,
-    private val channelDao: ChannelDao,
     private val movieDao: MovieDao,
     private val seriesDao: SeriesDao,
     private val favoriteDao: FavoriteDao,
     private val userDataWriter: tv.own.owntv.core.backup.UserDataWriter,
-    private val customize: CustomizationStore,
+    private val homeHidden: HomeHidden,
     private val downloadManager: DownloadManager,
 ) {
 
@@ -61,19 +58,19 @@ class ContentActions(
         else favoriteDao.add(FavoriteEntity(profileId = pid, mediaType = type, itemId = itemId))
     }
 
-    /** Hide the item everywhere. Undone in Settings → Customize, exactly as on the television. */
-    suspend fun hide(type: MediaType, itemId: Long) {
+    /** Take the item off Home, and nowhere else. */
+    suspend fun hideFromHome(type: MediaType, itemId: Long) {
+        homeHidden.hide(profileId() ?: return, type, itemId)
+    }
+
+    /** The same removal each section's own menu does. */
+    suspend fun removeFromHistory(type: MediaType, itemId: Long) {
         val pid = profileId() ?: return
-        when (type) {
-            MediaType.LIVE -> channelDao.getById(itemId)?.let {
-                customize.setItemHidden(pid, MediaType.LIVE, CustomizeKeys.channel(it), it.name, true)
-            }
-            MediaType.MOVIE -> movieDao.getById(itemId)?.let {
-                customize.setItemHidden(pid, MediaType.MOVIE, CustomizeKeys.movie(it), it.name, true)
-            }
-            else -> seriesDao.getSeriesById(itemId)?.let {
-                customize.setItemHidden(pid, MediaType.SERIES, CustomizeKeys.series(it), it.name, true)
-            }
+        if (type == MediaType.SERIES) {
+            userDataWriter.removeSeriesHistory(pid, itemId)
+        } else {
+            userDataWriter.removeHistory(pid, type, itemId)
+            if (type == MediaType.MOVIE) userDataWriter.clearProgress(pid, type, itemId)
         }
     }
 

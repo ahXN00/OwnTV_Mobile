@@ -37,6 +37,7 @@ import tv.own.owntv.core.database.dao.SourceDao
 import tv.own.owntv.core.database.dao.TrendingDao
 import tv.own.owntv.core.database.dao.resolveExistingProfileId
 import tv.own.owntv.core.database.entity.MetadataCacheEntity
+import tv.own.owntv.core.database.entity.SeriesEntity
 import tv.own.owntv.core.database.entity.WatchHistoryEntity
 import tv.own.owntv.core.home.HeroItem
 import tv.own.owntv.core.home.TrendingHomeItem
@@ -405,8 +406,22 @@ class HomeViewModel(
 
     fun hide(type: MediaType, itemId: Long) {
         viewModelScope.launch {
-            actions.hide(type, itemId)
+            actions.hideFromHome(type, itemId)
             refresh()
+        }
+    }
+
+    fun removeFromHistory(type: MediaType, itemId: Long) {
+        viewModelScope.launch {
+            actions.removeFromHistory(type, itemId)
+            refresh()
+        }
+    }
+
+    /** The show a Continue watching episode belongs to: its menu is the show's. */
+    fun withSeriesOf(episodeId: Long, then: (SeriesEntity) -> Unit) {
+        viewModelScope.launch {
+            seriesDao.getEpisodeById(episodeId)?.let { seriesDao.getSeriesById(it.seriesId) }?.let(then)
         }
     }
 

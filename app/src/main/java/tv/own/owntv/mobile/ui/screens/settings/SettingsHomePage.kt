@@ -9,7 +9,12 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.flow.flowOf
+import androidx.compose.material3.Text
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
+import tv.own.owntv.core.home.HomeHidden
 import tv.own.owntv.core.model.HomeConfig
 import tv.own.owntv.core.model.HomeLiveRowMode
 import tv.own.owntv.core.model.HomeRow
@@ -23,6 +28,9 @@ import tv.own.owntv.mobile.ui.components.MobileIcons
 import tv.own.owntv.mobile.ui.stage.StageSegmented
 import tv.own.owntv.mobile.ui.stage.StageSettingRow
 import tv.own.owntv.mobile.ui.stage.StageSwitch
+import tv.own.owntv.mobile.ui.screens.home.formatCount
+import tv.own.owntv.mobile.ui.stage.LocalStagePalette
+import tv.own.owntv.mobile.ui.stage.stageText
 import androidx.compose.ui.semantics.Role
 
 /**
@@ -44,6 +52,9 @@ fun SettingsHomePage(
         if (profileId < 0) flowOf(HomeConfig()) else vm.settings.homeConfig(profileId)
     }.pref(HomeConfig())
     val availability by vm.trendingAvailability.collectAsStateWithLifecycle()
+
+    val homeHidden: HomeHidden = koinInject()
+    val hiddenCount by remember(profileId) { homeHidden.count(profileId) }.collectAsStateWithLifecycle(0)
 
     fun editHome(transform: (HomeConfig) -> HomeConfig) {
         if (profileId < 0) return
@@ -118,6 +129,16 @@ fun SettingsHomePage(
                         },
                     )
                 }
+            }
+        }
+
+        if (hiddenCount > 0) {
+            settingsGroup(key = "off_home") {
+                StageSettingRow(
+                    title = stringResource(R.string.settings_home_hidden),
+                    subtitle = stringResource(R.string.settings_home_hidden_description),
+                    onClick = { vm.viewModelScope.launch { homeHidden.showAll(profileId) } },
+                ) { Text(formatCount(hiddenCount), style = stageText(13f, 700), color = LocalStagePalette.current.muted) }
             }
         }
 
