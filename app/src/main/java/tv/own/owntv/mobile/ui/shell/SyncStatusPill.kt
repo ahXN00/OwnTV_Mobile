@@ -33,6 +33,7 @@ import tv.own.owntv.mobile.ui.stage.stageAccent
 import tv.own.owntv.mobile.ui.stage.stageGlass
 import tv.own.owntv.mobile.ui.stage.stageText
 import tv.own.owntv.core.recording.RecordingActivityTracker
+import tv.own.owntv.core.recording.recordedLengthText
 import tv.own.owntv.core.network.ConnectivityObserver
 import tv.own.owntv.core.sports.RebuildState
 import tv.own.owntv.core.sports.SportsActivityTracker
@@ -183,7 +184,9 @@ fun SyncStatusPill(
                         strokeWidth = 2.dp,
                         color = stageAccent.accent,
                     )
-                    PillText(line.text(res))
+                    PillText(line.text(res), Modifier.weight(1f, fill = false))
+                    // Beside the line, not in it: a long title is cut short, the length never is.
+                    (line as? SyncLine.Recording)?.recording?.savedMs?.let { PillText(recordedLengthText(res, it)) }
                 }
                 // Only Now Trending gets a second line. A catalogue sync's headline already carries
                 // its counts, but the trending build spends minutes on one stage, and these numbers
@@ -218,10 +221,11 @@ fun SyncStatusPill(
 
 /** A line of the pill in Stage type: the headline in the text colour, the detail under it muted. */
 @Composable
-private fun PillText(text: String, detail: Boolean = false) {
+private fun PillText(text: String, modifier: Modifier = Modifier, detail: Boolean = false) {
     val palette = LocalStagePalette.current
     Text(
         text = text,
+        modifier = modifier,
         style = if (detail) stageText(11f, 500) else stageText(12.5f, 700),
         color = if (detail) palette.muted else palette.text,
         maxLines = 1,
