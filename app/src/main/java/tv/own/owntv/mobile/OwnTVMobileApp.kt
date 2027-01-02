@@ -109,7 +109,8 @@ class OwnTVMobileApp : Application(), androidx.work.Configuration.Provider {
         if (StartGuard.isRescueProcess(this)) return
         if (StartGuard.begin(this)) return
         // Fixed for this process before any player exists: the setting applies only after a restart.
-        tv.own.owntv.core.player.FfmpegAudioSetting.load(this)
+        // On unless switched off: many phones have no decoder for AC-3, E-AC-3 or MP2, common on TV channels.
+        tv.own.owntv.core.player.FfmpegAudioSetting.load(this, default = true)
         // One tuned image pipeline for the whole app, before the first AsyncImage asks: a quarter
         // of memory for posters/logos and 256 MB of disk, so a scrolled-past grid is still warm.
         // Per-request sizes stay with the call sites (PlaybackService's 256 px notification art,
