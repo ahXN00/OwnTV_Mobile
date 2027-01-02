@@ -473,6 +473,22 @@ private fun HomeFeed.hasContent(row: HomeRow): Boolean = when (row) {
     HomeRow.LIVE_SPORTS -> false
 }
 
+/**
+ * A row's scroll position that goes back to the start when another card becomes the first one: a channel just
+ * watched is put in front, and a row that keeps its place would leave it out of sight on the left.
+ */
+@Composable
+private fun rememberRowStartingAt(firstKey: String?): androidx.compose.foundation.lazy.LazyListState {
+    val state = androidx.compose.foundation.lazy.rememberLazyListState()
+    var shown by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(firstKey) }
+    LaunchedEffect(firstKey) {
+        if (shown == firstKey) return@LaunchedEffect
+        shown = firstKey
+        state.scrollToItem(0)
+    }
+    return state
+}
+
 /** A half-watched episode's menu is its show's: the show is what can be favourited or hidden. */
 private fun HeroItem.menuTarget(): ContentTarget = when (this) {
     is HeroItem.MovieHero -> ContentTarget(MediaType.MOVIE, movie.id, movie.name, movie.posterUrl)
@@ -513,7 +529,7 @@ private fun KeepWatchingRow(
     val palette = LocalStagePalette.current
     Column {
         RowHeading(title, count = items.size)
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(horizontal = 18.dp)) {
+        LazyRow(state = rememberRowStartingAt(items.firstOrNull()?.homeKey), horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(horizontal = 18.dp)) {
             items(items, key = { it.homeKey }) { item ->
                 val interaction = remember { MutableInteractionSource() }
                 Column(Modifier.width(190.dp).stageClickable(interaction, { onPlay(item) }, { onMenu(item) })) {
@@ -522,7 +538,11 @@ private fun KeepWatchingRow(
                         is HeroItem.LiveHero -> StageStill(imageUrl = null) {
                             ChannelLogoImage(
                                 url = item.channel.displayLogoUrl,
-                                fallback = { StageIcon(MobileIcons.LiveTv, 28.dp, palette.dim) },
+                                fallback = {
+                                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                        StageIcon(MobileIcons.LiveTv, 28.dp, palette.dim)
+                                    }
+                                },
                                 modifier = Modifier.align(Alignment.Center).fillMaxHeight(0.52f).fillMaxWidth(0.6f),
                             )
                         }
@@ -600,7 +620,7 @@ private fun ContinueRow(
 ) {
     Column {
         RowHeading(title, count = items.size)
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(horizontal = 18.dp)) {
+        LazyRow(state = rememberRowStartingAt(items.firstOrNull()?.stableKey), horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(horizontal = 18.dp)) {
             items(items, key = { it.stableKey }) { item ->
                 StagePoster(
                     imageUrl = item.posterUrl,
@@ -637,7 +657,7 @@ private fun LiveRow(
             mode = stringResource(if (mode == HomeLiveRowMode.ON_NOW) R.string.home_row_on_now else R.string.home_row_cards),
             onMode = onToggleMode,
         )
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(horizontal = 18.dp)) {
+        LazyRow(state = rememberRowStartingAt(channels.firstOrNull()?.id?.toString()), horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(horizontal = 18.dp)) {
             items(channels, key = { it.id }, contentType = { mode }) { channel ->
                 val menu = { onMenu(ContentTarget(MediaType.LIVE, channel.id, channel.name, channel.displayLogoUrl)) }
                 if (mode == HomeLiveRowMode.ON_NOW) {
