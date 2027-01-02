@@ -8,6 +8,19 @@
 > issues and pull requests) and **Thanks:** (community contributors), each left out when empty. The
 > detail is in the commit itself. Sections before v1.1.2 keep their old form.
 
+## v1.2.1 — unreleased
+
+### ✨ New features
+- **Hide from Home and Remove from History in Home's long-press menu** `4c571458` `ahXN00/OwnTV_Core@0a23591f`
+- **The recording pill shows how much video is saved** `a63ccc46` `ahXN00/OwnTV_Core@f5891c67`
+
+### 🐛 Fixes
+- **Sound on channels the phone has no decoder for, without a setting** `1f417095` `ahXN00/OwnTV_Core@1f12cd58`
+- **Home shows what was just watched first** `d8da2557`
+- **Update check and go back no longer fail once on a connection GitHub has closed** `ahXN00/OwnTV_Core@3b853658`
+
+**Thanks:** @LinconEduardo
+
 ## v1.2.0 — 2027-01-01
 
 ### ✨ New features

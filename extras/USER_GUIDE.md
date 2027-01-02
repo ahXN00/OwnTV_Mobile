@@ -475,7 +475,7 @@ guide moves one of those programmes to a slightly different time, its timer move
 already running goes on when the programme now ends later. **Schedule recording…** in a channel's menu records it
 between a day and times you pick, guide or not; an overlap with another recording is shown first. While
 a channel records, its menu offers **Stop recording**. Recordings land in **Downloads → Recordings**, and the
-status pill shows one running even over the player.
+status pill shows one running even over the player, with its size and how much video is saved so far.
 
 **If the connection drops**, the recording waits, connects again by itself and goes on until the programme is
 over; the missing minutes are missing in the file. While it records, OwnTV asks Android to keep Wi-Fi awake,
@@ -920,6 +920,10 @@ Trending is the detailed hero or a plain poster row.
 series from your playlists. What **Popular** shows is not repeated under **New in cinemas and on TV**. You
 can switch each one off here. They update only when OwnTV can reach TMDB directly.
 
+**Long-press** any film, series or channel on Home → **Hide from Home** takes it off Home only, for this
+profile; it stays in its own section, in History and in Favorites. Watching it again brings it back.
+**Hidden from Home** in the same settings page shows how many are hidden and puts them all back.
+
 ---
 
 ## ⚙️ Settings worth knowing
@@ -946,7 +950,7 @@ finds any setting by its name, and **Quick** holds the rows you pin yourself by 
 | **Catch-up** → **Play catch-up in** | Sources & guide | Which player opens **Watch from start**: OwnTV, another app, or ask each time. Protected (DRM) channels and **Go back to…** always play in OwnTV |
 | **DNS** → **Use custom DNS** | App | ExoPlayer uses the custom resolver. mpv uses system DNS |
 | **Delay for this output** | Sound & subtitles | An audio delay for the output playing now — Bluetooth, the phone's speakers, headphones, HDMI — each saved on this device only |
-| **FFmpeg audio for ExoPlayer** | Sound & subtitles | Decode sound the phone has no decoder for. Off by default; applies after a restart |
+| **FFmpeg audio for ExoPlayer** | Sound & subtitles | Decode sound the phone has no decoder for, such as Dolby or MP2 on many phones. On by default; a change applies after a restart |
 | **Saved zoom** · **Saved volume** | Picture · Sound & subtitles | Each count and reset applies only to your current profile. Resetting one keeps the other |
 | **Saved track choices** | Sound & subtitles | The audio and subtitle languages picked in the player, subtitles off included. Reset forgets them for your current profile |
 | **Saved audio sync** | Sound & subtitles | A remembered delay wins over **Audio sync**. Reset clears saved corrections for all profiles. The Audio menu shows when tunneling prevents a saved delay from taking effect |
@@ -989,7 +993,7 @@ favorites, and this device has no profile of that name, OwnTV says that the prof
 | A channel stutters or won't open | The **⇄** button in the player — compatibility mode |
 | Black picture, or nothing plays | Tap **⇄** to switch the player engine. Check that **Audio only** is off. Try another channel: if none plays, check your internet and **Resync now** the playlist |
 | Buffering | Settings → Live TV: raise **Pre-buffer live streams**, or set **Live latency** to **Stable**. For films: Settings → Player → **Film buffer**. Stop other streams on the same account |
-| No sound | Check the phone's volume and tap with two fingers to unmute. Try **⇄**. Turn off **Dolby and DTS passthrough**, or turn on **FFmpeg audio for ExoPlayer** (Settings → Sound & subtitles) |
+| No sound | Check the phone's volume and tap with two fingers to unmute. Try **⇄**. Turn off **Dolby and DTS passthrough**, and check that **FFmpeg audio for ExoPlayer** is on (Settings → Sound & subtitles) |
 | A playlist does not sync | Read the message. Check the address, username and password under **Edit**, and your internet. Then **Resync now** |
 | Channel won't play at all | It already tried every engine and format. **Retry** goes through them again. See More → **Error log** |
 | "Too many connections" | Wait — OwnTV counts down and retries by itself |

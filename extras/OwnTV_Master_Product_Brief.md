@@ -73,7 +73,7 @@ The same two engines as the television, behind the same `PlaybackEngine` interfa
 | Engine | Role |
 |---|---|
 | **libmpv (FFmpeg)** | Films, series, recordings, downloads, and any live stream ExoPlayer cannot open |
-| **ExoPlayer / Media3** | Live TV by default, and every Multiview tile |
+| **ExoPlayer / Media3** | Live TV by default, and every Multiview tile. FFmpeg decodes the sound the phone has no decoder for (on by default here, off on the television) |
 
 - **Engine preference per section**, globally and **per playlist** — either engine first with the
   automatic handover, or one engine only with it switched off.
@@ -228,6 +228,8 @@ top. Predictive back is on.
   **Popular**, **Top rated** and **New in cinemas and on TV** show only films and series from the user’s
   playlists. They are on by default (**Settings → Layout → Home screen**) and update only when OwnTV
   can reach TMDB directly.
+  Long-press → **Hide from Home** takes a title or channel off Home only, for the profile in use, until it is
+  watched again or **Hidden from Home** in the same settings page brings all back.
   Anything part-watched started from here obeys core's **Resume playback** mode — Always, Ask or
   Never — through one shared gate, so the six routes into a saved position cannot disagree.
 - **Live TV** — a categories sheet from the crumb, channel rows with number, logo, now/next,
